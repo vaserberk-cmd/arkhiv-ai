@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Архив + ИИ · Проект 2026</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Sofia+Sans+Extra+Condensed:wght@800&display=swap" media="print" onload="this.media='all'"><style>
+:root{--ink:#171614;--paper:#f6f1e7;--paper2:#ece5d6;--soft:#5d574d;--ac:#d7341f;--lab:#5d574d}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--paper);color:var(--ink);font:16px/1.55 Georgia,serif;overflow-x:hidden;transition:background .5s}
+h1,h2,h3,button,input,.ui{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+body[data-mode=audio],body[data-mode=video]{--lab:#d8d2c6}
+#bg,#bg>div{position:fixed;inset:0;z-index:0}#bg>div{opacity:0;transition:opacity .7s}
+body[data-mode=photo] #bg .bp,body[data-mode=audio] #bg .ba,body[data-mode=video] #bg .bv,body.hasf #bg .bf{opacity:1}
+.bp{background:radial-gradient(circle at 25% 15%,#f6ead2,#d6c39c 75%)}
+.bp:after{content:"";position:absolute;inset:0;opacity:.35;background:repeating-linear-gradient(90deg,transparent 0 120px,#8a6f3d22 120px 122px),repeating-linear-gradient(0deg,transparent 0 90px,#8a6f3d22 90px 92px)}
+.ba{background:linear-gradient(#1a1816,#0e0d0c)}
+.ba:after{content:"";position:absolute;left:0;right:0;top:25%;height:50%;background:repeating-linear-gradient(90deg,#d7341f55 0 5px,transparent 5px 15px);-webkit-mask:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent),repeating-linear-gradient(90deg,#000 0 15px,#0007 15px 30px);animation:wv 6s linear infinite;clip-path:polygon(0 50%,5% 30%,12% 60%,20% 10%,30% 70%,40% 20%,50% 80%,60% 15%,70% 65%,80% 25%,90% 55%,100% 40%,100% 60%,90% 75%,80% 85%,70% 95%,60% 100%,50% 92%,40% 100%,30% 90%,20% 100%,12% 85%,5% 75%,0 60%)}
+@keyframes wv{50%{transform:scaleY(.6)}}
+.bv{background:#0d0d0d}
+.bv:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#f6f1e733 0 22px,transparent 22px 44px) 3vw 0/22px 100% no-repeat,repeating-linear-gradient(0deg,#f6f1e733 0 22px,transparent 22px 44px) calc(100% - 3vw) 0/22px 100% no-repeat;animation:fs 3s linear infinite}
+@keyframes fs{to{background-position-y:44px,44px}}
+.bf video,.bf img{width:100%;height:100%;object-fit:cover;filter:blur(16px) brightness(.45);transform:scale(1.1)}
+.view{position:relative;z-index:1;display:none;min-height:100vh}.view.on{display:block}
+.topbar{position:relative;z-index:5;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:18px 22px 0}
+.logo{position:static;grid-column:2;text-align:center;font:800 26px system-ui;letter-spacing:.12em;color:var(--ink);transition:color .5s;white-space:nowrap}
+.logo small{display:block;font:600 11px system-ui;letter-spacing:.2em;color:var(--ac)}
+body[data-mode=audio] .logo,body[data-mode=video] .logo{color:#f6f1e7}
+body[data-mode=audio] .navr .pill.g,body[data-mode=video] .navr .pill.g{color:#f6f1e7;border-color:rgba(246,241,231,.4);background:rgba(255,255,255,.07)}
+body[data-mode=audio] .navr .pill.g:hover,body[data-mode=video] .navr .pill.g:hover{background:rgba(255,255,255,.16);border-color:#f6f1e7}
+#stage{position:relative;height:calc(100vh - 76px);min-height:620px}
+.lab{position:absolute;top:50%;font:600 13px system-ui;letter-spacing:.3em;color:var(--lab);text-transform:uppercase;writing-mode:vertical-rl;transition:color .5s}
+.lab.l{left:22px;transform:translateY(-50%) rotate(180deg)}.lab.r{right:22px;transform:translateY(-50%)}
+.tile{position:absolute;border:5px solid #fff;box-shadow:0 6px 18px #0004;background:var(--ink);color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 11px system-ui;text-align:center;transition:transform .25s,box-shadow .25s;padding:3px;border-radius:2px}
+.tile:hover{transform:scale(1.12) rotate(0)!important;z-index:3}.tile svg{width:46%;height:46%;margin-bottom:3px}
+.tile{overflow:hidden}.tile .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.15)}.tile.hp b{display:none}.tile.hp span{position:absolute;left:0;right:0;bottom:0;background:#000c;padding:3px 2px;opacity:1;z-index:1}.pv .ph2{width:100%;max-height:60vh;object-fit:contain;display:block;background:#000}
+.tile[data-m] span{font-size:13px}.tile[data-m] svg{width:50%;height:50%}.tile.gh svg{width:52%;height:52%;margin-bottom:6px}.tile.gh span{font-size:11px;color:#171614;opacity:1}.tile b{font-size:26px}.tile span{font-size:10px}
+.tile.t-photo{--tc:#d7341f}.tile.t-audio{--tc:#1f7a5c}.tile.t-video{--tc:#2b57b8}.tile.ex{border-color:var(--tc)!important;background:#171614}.tile .bd{position:absolute;top:0;left:0;z-index:2;font:800 8px system-ui;letter-spacing:.06em;color:#fff;padding:3px 6px 3px 4px;display:flex;gap:3px;align-items:center;font-style:normal}.tile .bd svg{width:11px;height:11px;margin:0}
+.tile .fl{position:absolute;top:0;bottom:0;width:8px;background:repeating-linear-gradient(180deg,#111 0 5px,#f6f1e7 5px 9px);z-index:1}.tile .fl.l{left:0}.tile .fl.r{right:0}
+.tile .pl{position:absolute;top:22px;right:12px;z-index:1}.tile .pl svg{width:26px;height:26px;margin:0}
+.tile .aw{position:absolute;left:8%;width:84%;top:24px;height:18px;margin:0;opacity:.95;z-index:1;filter:drop-shadow(0 1px 2px #000)}
+.tile.ex.hp span{background:var(--tc);opacity:1}
+a.pill{text-decoration:none;display:inline-block}.sec .pill{padding:10px 16px;font-size:11px}.row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.row2 input{flex:1 1 200px;padding:10px;border:1px solid #0003;font:13px system-ui}
+.lb{max-width:1100px;margin:0 auto;padding:24px 18px 70px}.lb .sec textarea{width:100%;font:13px/1.5 ui-monospace,Menlo,monospace;padding:10px;border:1px solid #0003;background:#faf8f2}
+.seg{display:flex;gap:8px;flex-wrap:wrap}.seg button{padding:10px 22px;border:1px solid #171614;background:transparent;font:700 13px system-ui;cursor:pointer}.seg button.on{background:#171614;color:#fff}
+.eng{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}.ec{border:1px solid var(--paper2);padding:14px;background:#faf8f2}.ec.off{opacity:.35;pointer-events:none}.ec .hd{display:flex;gap:10px;align-items:center;font:700 15px system-ui}.ec .hd svg{width:26px;height:26px}.ec p{font:12.5px/1.4 system-ui;color:var(--soft);margin:6px 0}.ec input[type=text],.ec input[type=password]{width:100%;padding:7px;border:1px solid #0003;font:12px system-ui;margin-top:6px}.ec textarea{margin-top:6px;min-height:80px}
+.rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px;margin-top:12px}.rc{background:#fffdf8;padding:16px;box-shadow:0 4px 16px #0003}.rh{display:flex;gap:8px;align-items:center;margin-bottom:10px;font:700 15px system-ui}.rh svg{width:22px;height:22px}.rh small{font:12px system-ui;color:var(--soft);font-weight:400}.rh .sp{flex:1}
+.bdg{font:700 10px system-ui;padding:3px 9px;border-radius:99px;background:#e6efe0;color:#2d6a2d}.bdg.e{background:#fde4df;color:#a12a1a}.bdg.r{background:#eee;color:#555}
+.md{font:14px/1.55 system-ui;max-height:460px;overflow:auto;background:#f6f1e7;padding:12px}.md h4{margin:10px 0 4px;font:700 14px system-ui}.md p{margin:4px 0}.md ul{margin:4px 0;padding-left:20px}.md.err{background:#fff0ec;color:#a12a1a}
+.sc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;font:12px system-ui;color:var(--soft)}.sc select,.rc textarea{width:100%;padding:6px;border:1px solid #0003;font:13px system-ui}.rc textarea{margin-top:8px;min-height:60px}
+table.sm{width:100%;border-collapse:collapse;font:14px system-ui}.sm th,.sm td{padding:8px 10px;border-bottom:1px solid var(--paper2);text-align:left}.sm th{font:700 11px system-ui;letter-spacing:.1em;text-transform:uppercase;color:var(--ac)}.sm tr.best td{background:#e6efe0;font-weight:700}
+.hi{display:block;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--paper2);padding:9px 2px;font:13px system-ui;cursor:pointer}.hi:hover{color:var(--ac)}.mut{font:12.5px/1.45 system-ui;color:var(--soft);margin-top:8px}
+.navr{position:static;grid-column:3;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.navr .pill{padding:9px 14px;font-size:11px;white-space:nowrap}
+@media(max-width:1180px){.topbar{display:flex;flex-direction:column;align-items:center;padding:14px 16px 6px}.navr{justify-content:center}#stage{height:auto;min-height:calc(100vh - 116px);padding-top:14px}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:#faf8f2;border:1px solid var(--paper2);padding:12px 14px;text-align:center}.kpi b{display:block;font:800 24px system-ui;color:var(--ac)}.kpi span{font:600 11px system-ui;color:var(--soft);text-transform:uppercase;letter-spacing:.08em}
+.fbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.fbar input,.fbar select{padding:8px 10px;border:1px solid #0003;font:13px system-ui;background:#fff}
+.fbar input{flex:1 1 220px}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;font:700 10px system-ui;color:#fff;text-transform:uppercase}
+.tag.Фото{background:#d7341f}.tag.Аудио{background:#1f7a5c}.tag.Видео{background:#2b57b8}
+#rs textarea{width:100%;min-height:70px;padding:10px;border:1px solid #0003;font:13px system-ui;margin-top:10px;background:#faf8f2}#rs .hi{border-bottom:1px solid var(--paper2)}
+.tile.t-audio b{font-size:46px}.sx{max-height:520px;overflow:auto;background:#f6f1e7;padding:12px}.xs{margin-bottom:14px}.xs h5{margin:0 0 4px;font:700 11px system-ui;letter-spacing:.12em;text-transform:uppercase;color:var(--ac)}.sx dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:4px 12px}.sx dt{font:600 12px system-ui;color:var(--soft)}.sx dd{margin:0}.sx ul{margin:.3em 0;padding-left:20px}.sx .tl{grid-template-columns:56px 1fr}
+.tile.sel{outline:3px solid var(--ac);outline-offset:3px}.tile.gh{cursor:pointer;background:#fff;color:var(--soft);opacity:.85}
+.tile b{font:800 22px system-ui}.tile span{font-weight:600;opacity:.85;line-height:1.1;font-size:9px;max-width:100%;overflow-wrap:anywhere}
+#card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(380px,92vw);background:#fffdf8;border:1px solid #0002;box-shadow:0 14px 40px #0004;padding:26px;text-align:center;z-index:2}
+#card .k{font:700 11px system-ui;letter-spacing:.2em;color:var(--ac);text-transform:uppercase}
+#card h2{font:800 34px/1.1 system-ui;margin:8px 0}#card p{color:var(--soft);font-size:15px;margin:0 0 16px}
+.pill{background:var(--ink);color:#fff;border:0;border-radius:99px;padding:12px 26px;font:700 13px system-ui;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.pill:disabled{opacity:.35;cursor:default}.pill.g{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+#card .h{font:12px system-ui;color:var(--soft);margin-top:12px}
+#drop.on{outline:3px dashed var(--ac)}
+#cfg{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:8px;align-items:center;font:12px system-ui;color:var(--lab);flex-wrap:wrap;justify-content:center;width:94vw;z-index:2}
+#cfg input{padding:7px 10px;border:1px solid #0003;border-radius:6px;font:13px system-ui;width:210px}#cfg a{color:var(--ac)}
+#stage.m{height:auto;padding:80px 14px 90px;display:flex;flex-direction:column;align-items:center;gap:20px}
+#stage.m #card{position:static;transform:none}#stage.m .tile{position:relative;width:100px!important;height:100px!important;transform:none!important;display:inline-flex}
+#stage.m .grp{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}#stage.m .lab{position:static;writing-mode:horizontal-tb;transform:none!important;width:100%;text-align:center}
+#stage.m #cfg{position:static;transform:none}
+/* result */
+.top{display:flex;gap:12px;align-items:center;padding:16px 22px;position:sticky;top:0;z-index:5;background:#171614e6;color:#fff;font-family:system-ui}
+.top .b{background:var(--ac);padding:3px 10px;border-radius:99px;font:700 11px system-ui;text-transform:uppercase;letter-spacing:.1em}.top .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.8;font-size:14px}
+.top button{background:transparent;color:#fff;border:1px solid #fff6;border-radius:8px;padding:8px 14px;cursor:pointer;font-size:13px}
+.res{max-width:1100px;margin:0 auto;padding:24px 18px 70px;display:grid;grid-template-columns:minmax(240px,340px) 1fr;gap:20px;align-items:start}
+@media(max-width:800px){.res{grid-template-columns:1fr}}
+.pv{position:sticky;top:76px;background:#fffdf8;padding:12px;box-shadow:0 8px 26px #0004}.pv img,.pv video{width:100%;max-height:60vh;object-fit:contain;display:block;background:#000}.pv audio{width:100%}
+.pv .big{aspect-ratio:1;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font:800 64px system-ui}
+.pv .a{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.pv .a button{flex:1;font-size:11px;padding:9px 10px}.pv .t{font:12px system-ui;color:var(--soft);margin-top:10px}
+.sec{background:#fffdf8;padding:20px 24px;margin-bottom:14px;box-shadow:0 4px 16px #0003}.sec h3{margin:0 0 10px;font:700 12px system-ui;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)}
+.sec p{margin:.3em 0}.sec ul{margin:.3em 0;padding-left:20px}.sec dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:6px 16px}.sec dt{font:600 13px system-ui;color:var(--soft)}.sec dd{margin:0}
+.item{border-left:3px solid var(--ac);padding:4px 0 4px 14px;margin:10px 0}.tl{display:grid;grid-template-columns:70px 1fr;gap:4px 14px;padding:8px 0;border-bottom:1px solid var(--paper2)}.tl:last-child{border:0}
+.tl .tm{font:700 12px system-ui;color:var(--ac)}.tl .sp{font:600 12px system-ui;color:var(--soft)}
+.ld{padding:40px;text-align:center;font:15px system-ui;color:var(--soft);animation:pl 1.4s infinite}@keyframes pl{50%{opacity:.4}}
+.err{background:#fff0ec;border-left:4px solid var(--ac);padding:16px;font:14px system-ui;white-space:pre-wrap}
+details.pr{background:#fffdf8;padding:14px 22px;box-shadow:0 4px 16px #0003}details.pr summary{font:700 12px system-ui;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;color:var(--ac)}
+details.pr pre{white-space:pre-wrap;font:13px/1.5 ui-monospace,Menlo,monospace;background:var(--paper);padding:12px;margin:10px 0 0}
+
+/* === ПАПКИ КАТАЛОГА (СТИЛЬ CATALOG-SITE) === */
+#folders{--ink:#171614;--paper:#f6f1e7;--paper-2:#ece5d6;--text:#1b1917;--soft:#5d574d;--muted:#8f897e;--line:rgba(255,255,255,.14);--rule:rgba(27,25,23,.2);
+  --f-d:'Sofia Sans Extra Condensed','Arial Narrow','Roboto Condensed',Impact,sans-serif;
+  --f-s:'Old Standard TT','Times New Roman',Georgia,serif;
+  --f-m:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  --tab-h:44px;--c:#d7341f;--on:#fffaf2;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .2 0 0 0 0 .12 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");
+  --shadow:0 1px 1px rgba(0,0,0,.18),0 10px 28px -10px rgba(0,0,0,.45);
+  background:#171614;color:#fdfaf3;min-height:100vh;padding-bottom:48px}
+#folders .top{background:rgba(23,22,20,.94);color:#fdfaf3;border-bottom:1px solid rgba(255,255,255,.14)}
+#folders .top button{color:#fdfaf3;border-color:rgba(255,255,255,.25)}
+#folders .top .nm{color:#cfc9bd}
+.fcab-head{max-width:1234px;margin:28px auto 0;padding:0 24px;text-align:center}
+.fcab-title{font:800 clamp(44px,7vw,92px)/.9 var(--f-d);text-transform:uppercase;letter-spacing:.01em;margin:0;color:#fdfaf3}
+.fcab-sub{margin:10px auto 0;max-width:680px;font:400 clamp(16px,1.4vw,20px)/1.35 var(--f-s);color:#cfc9bd}
+.cab{width:min(1234px,100% - 32px);margin:36px auto 0;display:flex;flex-direction:column}
+.folder{position:relative;pointer-events:none}
+.folder .band{pointer-events:auto}
+.folder + .folder{margin-top:calc(var(--tab-h) * -1 - 10px)}
+.tabs{position:relative;z-index:2;display:flex;align-items:flex-end;gap:0;padding:10px 10px 0;height:calc(var(--tab-h) + 10px);pointer-events:none;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{position:relative;flex:none;display:inline-flex;align-items:stretch;height:var(--tab-h);color:var(--on);text-decoration:none;font:400 clamp(17px,1.5vw,23px)/1 var(--f-s);letter-spacing:-.005em;pointer-events:auto;cursor:pointer;border:0;background:none;padding:0;transition:translate .24s cubic-bezier(.2,.8,.2,1)}
+.tab span{display:flex;align-items:center;background:var(--c);padding:0 10px 3px;margin:0 -1px;white-space:nowrap}
+.tab + .tab{margin-left:-4px}
+.fl{flex:none;width:36px;height:100%;fill:var(--c)}
+.fl-r{transform:scaleX(-1)}
+.cab .tab::after{content:"";position:absolute;left:8px;right:8px;top:100%;height:10px;background:var(--c)}
+.cab .tab:hover{translate:0 -8px}
+.band{position:relative;z-index:1;background:var(--c);color:var(--on);border-radius:4px 4px 0 0}
+.folder:last-child .band{border-radius:4px}
+.band-btn{display:flex;align-items:center;justify-content:flex-end;gap:10px;width:100%;height:56px;padding:0 28px;font:400 12.5px/1 var(--f-m);letter-spacing:.01em;background:none;border:0;color:inherit;cursor:pointer}
+.band-btn span{border-bottom:1px solid transparent}
+.band-btn:hover span{border-bottom-color:currentColor}
+.chev{width:12px;height:12px;rotate:90deg;transition:rotate .3s}
+.is-open .chev{rotate:0deg}
+.band-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.3,.7,.2,1)}
+.is-open .band-body{grid-template-rows:1fr}
+.band-in{overflow:hidden;min-height:0;visibility:hidden;transition:visibility 0s .4s}
+.is-open .band-in{visibility:visible;transition-delay:0s}
+.band-desc{max-width:680px;padding:8px 36px 0;font:400 13px/1.45 var(--f-m)}
+.band-stats{padding:14px 36px 0;font:400 12.5px/1.4 var(--f-m);opacity:.85}
+.band-in::after{content:"";display:block;height:calc(var(--tab-h) + 46px)}
+.folder:last-child .band-in::after{height:64px}
+.dos{max-width:1280px;margin:0 auto;padding:24px 20px 60px}
+.dos-head{padding:12px 4px 28px}
+.dos-k{font:400 12.5px/1.4 var(--f-m);color:#cfc9bd;margin-bottom:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.dos-k button{color:#fdfaf3;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.35);cursor:pointer;font:inherit;padding:0}
+.dos-k button:hover{border-color:#fff}
+.dos-title{font:800 clamp(48px,7.8vw,116px)/.88 var(--f-d);text-transform:uppercase;letter-spacing:-.004em;margin:0;color:#fdfaf3}
+.dos-wrap{display:grid;grid-template-columns:minmax(0,1fr)}
+.dos-folder{min-width:0}
+.dos-tabs{display:flex;align-items:flex-end;gap:4px;height:var(--tab-h);padding:0 8px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.dos-tabs .tab{font-size:19px}
+.dos-body{background:var(--c);color:var(--on);padding:clamp(16px,2.4vw,34px) clamp(14px,4vw,56px) 72px;border-radius:4px}
+.sheet{position:relative;background:var(--paper) var(--grain);color:var(--text);border-radius:3px;box-shadow:var(--shadow);padding:clamp(28px,4vw,56px) clamp(18px,5vw,64px) clamp(32px,4vw,56px) clamp(50px,8vw,108px)}
+.sheet::before{content:"";position:absolute;left:clamp(12px,2vw,26px);top:56px;bottom:32px;width:20px;background:radial-gradient(circle at 50% 10px,var(--c) 0 9.6px,transparent 10.4px) 0 0/20px 166px repeat-y}
+.sheet::after{content:"";position:absolute;left:clamp(38px,5vw,68px);top:0;bottom:0;width:1px;background:var(--rule)}
+.sheet--lead{display:grid;grid-template-columns:minmax(0,1fr);gap:32px}
+@media(min-width:860px){.sheet--lead{grid-template-columns:clamp(200px,24%,252px) minmax(0,1fr);gap:clamp(32px,5vw,70px);padding-left:clamp(80px,7vw,96px)}}
+.portrait{position:relative;max-width:252px}
+.portrait .print{rotate:-1.6deg;margin-top:-8px}
+.portrait .print img{aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;width:100%}
+.print{position:relative;background:#fff;padding:9px;box-shadow:var(--shadow);width:fit-content;max-width:100%}
+.print .zoom{display:block;cursor:zoom-in;position:relative;border:0;background:none;padding:0}
+.print img{background:#d9d2c3;min-height:100px;min-width:100px;max-width:100%;display:block}
+.clip{position:absolute;right:16px;top:-26px;width:24px;height:84px;color:#9a968e;filter:drop-shadow(0 1px 0 rgba(255,255,255,.6))}
+.plabel{aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;border:1.5px solid var(--text);outline:1.5px solid var(--text);outline-offset:-6px;rotate:-1.6deg;background:var(--paper)}
+.plabel span{font:400 11.5px/1.2 var(--f-m);text-transform:uppercase;letter-spacing:.08em}
+.plabel b{font:800 clamp(64px,7vw,96px)/.8 var(--f-d);color:var(--c)}
+.facts{margin-top:24px;display:grid;gap:14px;font:400 13.5px/1.45 var(--f-m)}
+.facts dt{font-weight:600}
+.lead{font:400 clamp(20px,1.8vw,25px)/1.28 var(--f-s);max-width:26em;margin:0}
+.sheet-h{font:600 12px/1 var(--f-m);text-transform:uppercase;letter-spacing:.1em;margin:28px 0 12px;clear:both}
+.inv{border-top:1.5px solid var(--text);list-style:none;margin:0;padding:0}
+.inv li{border-bottom:1px solid var(--rule)}
+.inv button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 16px;align-items:baseline;width:100%;padding:11px 2px;font:400 13.5px/1.4 var(--f-m);background:none;border:0;color:inherit;cursor:pointer;text-align:left;transition:background .15s,padding .2s}
+.inv button:hover{background:rgba(27,25,23,.06);padding-left:8px}
+.inv-n{min-width:36px;color:var(--soft)}
+.inv-t b{font-weight:600}
+.inv-d{color:var(--soft);text-align:right}
+.doc{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,24px);align-items:start;margin-top:clamp(54px,7vw,96px)}
+.doc-media{grid-column:1/-1;position:relative;z-index:1}
+.note{grid-column:1/-1;position:relative;z-index:2;padding:clamp(20px,2.6vw,36px) clamp(18px,2.8vw,40px);color:var(--text);box-shadow:var(--shadow);margin:-12px 8px 0 -4px;rotate:.8deg}
+.note--y{background:#f6d961}
+.note--p{background:#f1a9b7}
+.note--b{background:#a4bdf3}
+.dos[data-c="yellow"] .note--y{background:#fbf6ea}
+.note-k{font:400 12.5px/1.35 var(--f-m);margin:0 0 12px}
+.note-k b{display:inline-block;font-weight:600;margin-right:8px;padding:1px 6px;border:1.2px solid currentColor;border-radius:2px}
+.note-t{font:800 clamp(28px,3vw,42px)/.95 var(--f-d);text-transform:uppercase;letter-spacing:.004em;margin:0;overflow-wrap:anywhere}
+.note-d{margin:14px 0 0;font:400 14px/1.5 var(--f-m);max-width:48ch}
+.card{grid-column:1/-1;position:relative;z-index:1;background:var(--paper) var(--grain);color:var(--text);padding:28px clamp(16px,2.2vw,28px) 22px;box-shadow:var(--shadow);margin-top:-10px;border-radius:2px}
+.card-h{display:flex;justify-content:space-between;gap:16px;padding-bottom:9px;border-bottom:3px double #c7402c;font:600 11px/1.2 var(--f-m);text-transform:uppercase;letter-spacing:.1em;color:#a8301e;margin:0 0 8px}
+.card dl{margin:0}
+.row{display:grid;grid-template-columns:minmax(0,1fr);gap:2px 18px;padding:8px 0;border-bottom:1px solid rgba(53,84,124,.22)}
+.row dt{font:400 11px/1.45 var(--f-m);text-transform:uppercase;letter-spacing:.06em;color:var(--soft);padding-top:2px}
+.row dd{font:400 13.5px/1.48 var(--f-m);margin:0;overflow-wrap:anywhere}
+.row--n dd{font:italic 400 16.5px/1.36 var(--f-s)}
+@media(min-width:520px){.row{grid-template-columns:minmax(0,34%) minmax(0,1fr)}}
+.card-links{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:18px 0 0}
+.fbtn{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:8px 15px;border-radius:10px;font:600 12.5px/1.2 var(--f-m);text-decoration:none;background:#f3c31b;color:#17150f;border:0;cursor:pointer;transition:translate .15s,box-shadow .15s}
+.fbtn--ink{background:var(--text);color:var(--paper)}
+.fbtn--del{background:transparent;color:#a8301e;border:1px solid rgba(168,48,30,.35)}
+.fbtn:hover{translate:0 -2px;box-shadow:0 4px 0 rgba(0,0,0,.22)}
+@media(min-width:900px){
+  .doc-media{grid-column:1/span 5;grid-row:1/span 2}
+  .note{grid-column:6/span 7;grid-row:1;margin:36px 0 0 -64px}
+  .card{grid-column:6/span 7;grid-row:2;margin:-14px 0 0 0;rotate:-.35deg}
+  .doc--flip .doc-media{grid-column:8/span 5}
+  .doc--flip .note{grid-column:1/span 7;margin:36px -64px 0 0;rotate:-.8deg}
+  .doc--audio .note{margin-left:-30px}
+  .doc--audio.doc--flip .note{margin-right:-30px}
+  .doc--flip .card{grid-column:1/span 7;rotate:.35deg}
+  .doc--video .doc-media{grid-column:1/span 8;grid-row:1}
+  .doc--video .note{grid-column:8/span 5;grid-row:1;margin:48px 0 0 -80px}
+  .doc--video .card{grid-column:3/span 10;grid-row:2;margin-top:28px}
+  .doc--video.doc--flip .doc-media{grid-column:5/span 8}
+  .doc--video.doc--flip .note{grid-column:1/span 5;margin:48px -80px 0 0}
+  .doc--video.doc--flip .card{grid-column:1/span 10}
+  .doc--video .card dl{columns:2;column-gap:32px}
+  .doc--video .card .row{break-inside:avoid}
+}
+.doc--photo .print{rotate:-1.4deg;margin:0 auto}
+.doc--photo .print img{max-height:min(74vh,620px);width:auto}
+.doc--flip.doc--photo .print{rotate:1.4deg}
+.reel{position:relative;max-width:440px;margin:0 auto}
+.reel-svg{width:100%;height:auto;filter:drop-shadow(0 14px 22px rgba(0,0,0,.4));transform-origin:50% 50%;display:block}
+.reel.is-on .reel-svg{animation:fspin 5.5s linear infinite}
+@keyframes fspin{to{transform:rotate(360deg)}}
+.reel-ui{position:absolute;left:50%;bottom:-16px;translate:-50% 0;width:min(100%,350px);background:#c7402c;color:#fffaf2;padding:14px 16px;box-shadow:var(--shadow);rotate:2deg;border-radius:2px}
+.pl{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px 14px}
+.pl-btn{grid-row:1/span 2;width:46px;height:46px;border-radius:50%;border:1.5px solid currentColor;background:none;color:inherit;cursor:pointer;display:grid;place-items:center;transition:background .15s,color .15s}
+.pl-btn:hover{background:currentColor;color:#c7402c}
+.pl-btn svg{width:22px;height:22px;grid-area:1/1}
+.pl .ic-pause,.pl.is-on .ic-play{display:none}
+.pl.is-on .ic-pause{display:block}
+.pl-bar{height:18px;display:flex;align-items:center;cursor:pointer;position:relative}
+.pl-bar::before{content:"";position:absolute;inset:8px 0;background:currentColor;opacity:.3}
+.pl-bar i{position:relative;display:block;height:2px;width:0;background:currentColor}
+.pl-bar i::after{content:"";position:absolute;right:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:currentColor}
+.pl-time{font:400 12px/1 var(--f-m);font-variant-numeric:tabular-nums}
+.film{position:relative;background:#0e0d0c;padding:26px 0;box-shadow:var(--shadow);rotate:-.7deg}
+.doc--flip .film{rotate:.7deg}
+.film::before,.film::after{content:"";position:absolute;left:0;right:0;height:26px;background:linear-gradient(90deg,transparent 0 9px,#e9e2d2 9px 23px,transparent 23px) 0 50%/32px 12px repeat-x;opacity:.9}
+.film::before{top:0}.film::after{bottom:0}
+.film-in{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
+.film-in > *{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain}
+.mount{position:relative;display:grid;place-items:center;min-height:260px;padding:36px 24px;background:var(--paper-2) var(--grain);color:var(--text);box-shadow:var(--shadow);rotate:-1.2deg}
+.cn{position:absolute;width:30px;height:30px;background:var(--text)}
+.cn.tl{left:12px;top:12px;clip-path:polygon(0 0,100% 0,0 100%)}
+.cn.tr{right:12px;top:12px;clip-path:polygon(0 0,100% 0,100% 100%)}
+.cn.bl{left:12px;bottom:12px;clip-path:polygon(0 0,0 100%,100% 100%)}
+.cn.br{right:12px;bottom:12px;clip-path:polygon(100% 0,0 100%,100% 100%)}
+.mount-in{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;max-width:300px}
+.mount-k{font:600 11.5px/1.4 var(--f-m);text-transform:uppercase;letter-spacing:.09em}
+.mount-code{font:400 18px/1.2 var(--f-s);overflow-wrap:anywhere}
+.lb-dlg{border:0;padding:0;background:rgba(16,15,13,.92);color:#fdfaf3;max-width:94vw;max-height:94vh;margin:auto;border-radius:6px;overflow:auto}
+.lb-dlg::backdrop{background:rgba(0,0,0,.8)}
+.lb-dlg figure{margin:0;padding:24px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.lb-dlg img{max-width:86vw;max-height:78vh;object-fit:contain;box-shadow:0 8px 30px rgba(0,0,0,.6)}
+.lb-x{position:sticky;top:10px;align-self:flex-end;margin:10px 14px 0 0;background:#f3c31b;color:#17150f;border:0;padding:7px 12px;border-radius:99px;font:600 12px var(--f-m);cursor:pointer}
+
+.ai-badge{display:inline-flex;align-items:center;gap:6px;font:600 10.5px/1 var(--f-m);letter-spacing:.08em;text-transform:uppercase;color:#a8301e;background:rgba(199,64,44,.09);padding:4px 8px;border-radius:4px;margin-bottom:10px}
+.ai-trans{margin-top:12px;border-top:1px solid rgba(53,84,124,.22);padding-top:10px}
+.ai-trans-h{font:600 11px/1.3 var(--f-m);text-transform:uppercase;letter-spacing:.08em;color:#a8301e;margin-bottom:8px}
+.ai-trow{display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 12px;padding:6px 0;border-bottom:1px solid rgba(53,84,124,.14);font:400 13px/1.45 var(--f-m)}
+.ai-trow:last-child{border-bottom:0}
+.ai-tc{color:#a8301e;font-weight:600;font-variant-numeric:tabular-nums}
+.ai-sp{font-size:11px;color:var(--soft);display:block;margin-bottom:2px}
+
+.savebox{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;width:100%}
+.savebox input{flex:1 1 180px;padding:8px 11px;border:1px solid #d5cebe;background:#fff;font:12.5px system-ui;color:var(--ink);border-radius:4px}
+</style></head><body>
+<div id="bg"><div class="bp"></div><div class="ba"></div><div class="bv"></div><div class="bf" id="bf"></div></div>
+
+<div class="view on" id="home"><div class="topbar"><div class="logo">АРХИВ · ИИ<small>ПРОЕКТ 2026</small></div>
+<div class="navr"><a class="pill g" id="tocatalog" href="catalog/">Каталог</a><button class="pill g" id="tometh">Методика и обзор ИИ</button><button class="pill" id="tolab">Лаборатория ИИ</button></div></div>
+<div id="stage"><div class="lab l">Типы документов</div><div class="lab r">Примеры из каталога</div>
+<div id="card"><div class="k" id="ck">Выберите тип</div><h2 id="ct">Что загрузим?</h2><p id="cd">Нажмите на плитку слева: фото, аудио или видео.</p>
+<div id="drop"><button class="pill" id="up" disabled>Загрузить файл</button><div class="h" id="ch">или перетащите файл сюда</div></div></div>
+<div class="grp" id="gl"></div><div class="grp" id="gr"></div>
+<div id="cfg"><span>Ключ Gemini API:</span><input id="k" type="password" placeholder="AIza…"><input id="m" value="gemini-3.6-flash" list="ml" style="width:150px"><datalist id="ml"><option value="gemini-3.6-flash"><option value="gemini-3.8-flash"><option value="gemini-3.8-flash"><option value="gemini-3.1-pro-preview"></datalist><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">получить бесплатно</a></div></div></div>
+
+<div class="view" id="result"><div class="top"><button id="back">← Назад</button><span class="b" id="rb"></span><span class="nm" id="rn"></span></div>
+<div class="res"><div class="pv" id="pv"></div><div id="rs"></div></div></div>
+<div class="view" id="lab"><div class="top"><button id="lback">← Назад</button><span class="b">Лаборатория</span><span class="nm">Сравнение нейросетей на одном файле</span></div><div class="lb">
+<div class="sec"><h3>1. Тип материала</h3><div class="seg" id="lseg"></div><input id="lname" placeholder="Ваше имя (эксперт)" style="margin-top:12px;padding:9px;border:1px solid #0003;font:13px system-ui;width:100%;max-width:320px"></div>
+<div class="sec"><h3>2. Файл</h3><input type="file" id="lf"><div class="row2" id="ldemo_btns"><button type="button" class="pill g" id="ldemo_pick">Загрузить пример из каталога</button></div><div class="pv" id="lprev" style="position:static;box-shadow:none;padding:0;margin-top:12px;max-width:360px"></div></div>
+<div class="sec"><h3>3. Нейросети для сравнения</h3><label style="display:flex;gap:8px;align-items:center;font:600 13px system-ui;margin-bottom:12px;cursor:pointer"><input type="checkbox" id="ldemo" checked> Демо-режим (показать сравнение без облачных API-ключей)</label><div class="eng" id="leng"></div><div class="mut" id="lnote"></div></div>
+<div class="sec" id="ltr"><h3>4. Расшифровка-основа для моделей без слуха</h3><textarea id="ltx" rows="5" placeholder="Сюда попадёт расшифровка аудио или видео. Получите её через Gemini или Whisper v3."></textarea><div class="row2"><button class="pill g" id="ltg">Расшифровать через Gemini</button></div></div>
+<div class="sec"><h3>5. Промпт для всех моделей</h3><textarea id="lp" rows="7"></textarea><div class="row2"><button class="pill" id="lrun">Запустить сравнение</button></div></div>
+<div id="lres"></div><div id="lsum"></div>
+<div class="sec" style="margin-top:14px"><h3>История экспериментов</h3><div id="lh"></div></div></div></div>
+
+
+<div class="view" id="folders">
+  <div class="top"><button id="fback">← Назад</button><span class="b" id="fbrand">Мои материалы</span><span class="nm" id="fname">Результаты анализа, сохранённые из лаборатории ИИ</span></div>
+  <div id="fapp"></div>
+</div>
+<div class="view" id="catalog"><div class="top"><button id="cback">← Назад</button><span class="b">Каталог</span><span class="nm">Экспериментальный корпус аудиовизуальных документов (163 ед.)</span></div><div class="lb">
+<div class="sec"><h3>Сводка корпуса</h3><div class="kpis" id="ckpis"></div><div class="fbar"><div class="seg" id="cseg"></div><input id="cq" placeholder="Поиск по персоне, описанию, архиву или шифру…"><select id="csrc"><option value="">Все части корпуса</option></select><button class="pill" id="c2fold">Открыть Каталог ИИ</button><button class="pill g" id="ccsv">Скачать CSV</button></div><div class="mut" id="ccnt"></div></div>
+<div class="sec" style="padding:12px 16px;overflow-x:auto"><table class="sm" id="ctbl"></table></div>
+</div></div>
+
+<div class="view" id="method"><div class="top"><button id="mback">← Назад</button><span class="b">Методика</span><span class="nm">Обзор технологий ИИ, риски и методические рекомендации для архивистов</span></div><div class="lb">
+<div class="sec"><h3>1. Обзор современных технологий ИИ для архивов</h3>
+<p>В рамках исследования проверены четыре группы систем искусственного интеллекта применительно к фото-, фоно- и видеодокументам XIX–XX веков:</p>
+<div style="overflow-x:auto;margin-top:10px"><table class="sm">
+<tr><th>Тип нейросети / Модель</th><th>Тип документов</th><th>Сильные стороны</th><th>Ограничения</th></tr>
+<tr><td><b>Универсальные нейросети</b><br>Gemini 3.6 Flash</td><td>Фото, аудио, видео</td><td>Видит изображение и слышит звук напрямую; разделяет речь «в кадре» и «за кадром»; сразу формирует готовую запись каталога.</td><td>Дневные ограничения бесплатного онлайн-доступа; без строгого запрета в запросе может додумывать даты.</td></tr>
+<tr><td><b>Системы распознавания речи</b><br>Whisper v3 / Turbo</td><td>Аудио, видео</td><td>Быстро переводит русскую речь в текст с точными отметками времени и хорошо справляется с фоновым шумом.</td><td>Не делит реплики по конкретным людям и не анализирует картинку (нужна дополнительная обработка).</td></tr>
+<tr><td><b>Текстовые нейросети</b><br>GPT-OSS 120B / 20B</td><td>Аудио, видео (по тексту)</td><td>Превращает готовую текстовую расшифровку в аккуратную архивную карточку, выделяет имена и ключевые слова.</td><td>Не слышит саму запись напрямую — точность зависит от качества исходной расшифровки.</td></tr>
+<tr><td><b>Нейросети с компьютерным зрением</b><br>Qwen 3.8</td><td>Фото, аудио, видео</td><td>Описывает фотографии (композицию, предметы, людей) и оформляет расшифровки аудио и видео в запись каталога.</td><td>Аудио и видео разбирает только по готовому тексту расшифровки, без прямого прослушивания звука.</td></tr>
+</table></div></div>
+
+<div class="sec"><h3>2. Ограничения, ошибки и риски применения ИИ</h3>
+<ul>
+<li><b>Вымышленные слова на старых носителях (пример С. Есенина, 1922):</b> на восковом валике фонографа пропадают высокие звуки; без строгого запрета нейросеть заменяет неясные слова похожими по звучанию выдуманными фразами («донорожная идунь» вместо «я нарочно иду нечёсаным»).</li>
+<li><b>Помехи в начале записи (пример Д. Шостаковича, 1941):</b> щелчок включения микрофона искажает первые три слова («Часто монотак» вместо «Час тому назад»), поэтому начало фонограммы обязательно должен проверять человек.</li>
+<li><b>Смешение реального человека и сценической роли (пример Ф. Шаляпина):</b> нейросеть может принять театральный грим, парик и костюм («Борис Годунов») за реальный облик, если не задать отдельное правило отличать актёра от роли.</li>
+<li><b>Несовпадение лица в кадре и голоса за кадром (пример А. Тарковского, «Зеркало»):</b> без разделения каналов речи программа приписывает закадровый голос поэта актрисе М. Б. Тереховой, которая находится в кадре.</li>
+<li><b>Ошибки в датировке (пример Вс. Вишневского):</b> архивная подпись даёт широкий период «1941–1945 гг.», однако погоны капитана 1-го ранга ввели только 15.02.1943 — нейросеть помогает сузить дату по деталям формы, но вывод нужно сверять по историческим документам.</li>
+<li><b>Технические и правовые ограничения:</b> дневные лимиты бесплатных онлайн-сервисов, соблюдение авторских прав и запрет на загрузку закрытых архивных материалов на сторонние сайты.</li>
+</ul></div>
+
+<div class="sec"><h3>3. Методические рекомендации для архивистов</h3>
+<dl>
+<dt>Принцип 1. Разграничение</dt><dd>В любом описании чётко отделять <b>[ФАКТ]</b> (что точно видно или слышно в документе), <b>[ГИПОТЕЗА ИИ]</b> (требует проверки) и <b>[ИСТОЧНИК]</b> (подтверждено архивным каталогом или справочником).</dd>
+<dt>Принцип 2. Запрет догадок</dt><dd>Если дата, автор или архивный шифр не видны в документе, нейросеть обязана писать <b>«Не установлено»</b>, а не угадывать год по косвенным деталям.</dd>
+<dt>Принцип 3. Для фотодокументов</dt><dd>Описывать композицию, предметы и одежду, разделять подлинные надписи на самом снимке и современные водяные знаки архивов, а также отличать реальную личность от театрального образа.</dd>
+<dt>Принцип 4. Для фонодокументов</dt><dd>Сначала определять тип носителя (валик, пластинка, радиоэфир), помечать неясные места как <code>[нрзб. 00:00]</code>, а печатный текст стихотворения или речи приводить отдельно для сверки, не заменяя им реальное звучание.</dd>
+<dt>Принцип 5. Для видеодокументов</dt><dd>Разделять речь на ту, что звучит в кадре, и закадровый голос; отдельно переписывать титры и вывески на экране и указывать две даты: год съёмки самой хроники и дату монтажа или публикации.</dd>
+<dt>Принцип 6. Проверка специалистом</dt><dd>Нейросеть готовит только <i>черновую карточку</i>. Окончательное описание обязательно утверждает архивист после сверки по описям РГАЛИ, РГАКФД, РГАФД, Госкаталога и музейных фондов.</dd>
+</dl></div>
+
+<div class="sec"><h3>4. Верифицированные промпты проекта (v2.0)</h3>
+<div id="mprompts"></div></div>
+</div></div>
+
+<input id="f" type="file" hidden>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+function h(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+var SAF=[{category:"HARM_CATEGORY_HARASSMENT",threshold:"BLOCK_NONE"},{category:"HARM_CATEGORY_HATE_SPEECH",threshold:"BLOCK_NONE"},{category:"HARM_CATEGORY_SEXUALLY_EXPLICIT",threshold:"BLOCK_NONE"},{category:"HARM_CATEGORY_DANGEROUS_CONTENT",threshold:"BLOCK_NONE"}];
+function parseJ(tx){if(!tx)return null;var s=String(tx).replace(/```json/gi,"").replace(/```/g,"").trim();try{return JSON.parse(s)}catch(e){}var a=s.indexOf("{"),b=s.lastIndexOf("}");if(a>=0&&b>a){try{return JSON.parse(s.slice(a,b+1))}catch(e){}}return null}
+var S='\n\nВЕРНИ ТОЛЬКО JSON на русском языке, без пояснений и markdown. Строго с такими ключами:\n';
+var M={
+photo:{n:"Фото",c:"Атрибуция фотодокумента",d:"ИИ опишет снимок, определит персон, датирует по деталям и составит запись каталога.",a:"image/*",
+p:"Ты помощник архивиста. Научно-архивная историко-культурная атрибуция фотодокумента XIX–XX вв.\n#1 Композиция (план, ракурс, число людей).\n#2 Опись объектов (одежда, погоны, награды, мебель, дефекты носителя).\n#3 Персоны: при групповом снимке индекс «Персона №N [ряд, позиция слева направо]»; различай реальный облик и сценическую роль (грим, парик); учитывай возраст на дату съёмки; статус: подтверждено подписью / титром архива / иконографией / предположительно / не установлено.\n#4А Подлинные надписи и штампы. #4Б Цифровые водяные знаки архивов.\n#5 Датировка диапазоном с обоснованием. #6 8–12 ключевых слов. #7 План проверки в архивах, музеях и открытых базах (РГАЛИ, РГАКФД, Госкаталог, «История России в фотографиях», музейные фонды, энциклопедии). #8 Запись каталога («Не установлено» вместо догадок).\nПравило: [ФАКТ] ≠ [ГИПОТЕЗА ИИ] ≠ [ИСТОЧНИК].",
+s:'{"Название":"","Датировка":{"Диапазон":"","Обоснование":""},"Композиция":"","Опись объектов":[""],"Персоны":[{"Индекс":"","Имя":"","Статус идентификации":"","Уверенность":"","Основание":""}],"Надписи 4А (подлинные)":[""],"Водяные знаки 4Б":[""],"Ключевые слова":[""],"Проверка в архивах":[""],"Запись каталога":{"Название":"","Дата":"","Описание":"","Персоналии":"","Шифр":"Не установлено"}}'},
+audio:{n:"Аудио",c:"Расшифровка фонодокумента",d:"ИИ расшифрует запись дословно, с таймкодами и пометками [нрзб.], без выдуманных слов.",a:"audio/*",
+p:"Архивная расшифровка фонодокумента.\n1. Определи класс дорожки: речь / декламация / вокал / инструментал. Если речи нет — «Речь отсутствует», ничего не генерируй.\n2. Оцени носитель (валик фонографа, пластинка 78 об/мин, радиоэфир, лента) и разборчивость.\n3. Дословная расшифровка: время, спикер, текст. Без литературной правки и пересказа. Разметка: [нрзб. 00:14], [предп.: слово?], [треск фонографа], [оркестр].\n4. Отдельно укажи канонический печатный текст, не подменяя им реальное звучание.\nРазделяй [ФАКТ], [ГИПОТЕЗА ИИ], [ИСТОЧНИК].",
+s:'{"Класс дорожки":"","Носитель и разборчивость":{"Носитель":"","Разборчивость":"","Исполнители (гипотеза)":""},"Расшифровка":[{"Время":"00:00","Спикер":"","Текст":""}],"Канонический текст для сверки":"","Риски и места для проверки":[""],"Запись каталога":{"Название":"","Дата":"","Описание":"","Шифр":"Не установлено"}}'},
+video:{n:"Видео",c:"Анализ видеодокумента",d:"ИИ разделит речь «в кадре» и «за кадром», опишет сцены, прочтёт надписи и даст две даты.",a:"video/*",
+p:"Анализ видеодокумента (кино/ТВ).\n1. Двухканальное разделение: каждая реплика [в кадре — синхрон] или [за кадром — диктор / авторское чтение]; дословная расшифровка с таймкодами, неразборчивое — [нрзб.].\n2. Поэпизодная опись визуального ряда с таймкодами, персонами (фильтр театрального образа), зданиями, событиями.\n3. OCR текста в кадре: 3А интертитры, плакаты, вывески; 3Б телевизионные титры; 3В водяные знаки и таймкоды.\n4. Двойная датировка: дата оригинальной хроники и дата передачи/монтажа.\n5. Если звука нет — «Аудиодорожка отсутствует».\n6. Запись каталога («Не установлено» вместо догадок).",
+s:'{"Краткое содержание":"","Расшифровка":[{"Время":"00:00","Канал":"в кадре — синхрон | за кадром","Спикер":"","Текст":""}],"Опись визуального ряда":[{"Время":"00:00","Описание":"","Персоны":""}],"Текст в кадре":{"3А интертитры и вывески":[""],"3Б телевизионные титры":[""],"3В водяные знаки и таймкоды":[""]},"Датировка":{"Оригинал":"","Передача или монтаж":""},"Запись каталога":{"Название":"","Дата":"","Описание":"","Шифр":"Не установлено"}}'}};
+var X=[{"m":"photo","i":"ВВ","t":"Вс. Вишневский","g":"1SgqHaFApwS-rHGcDR-zg5uA4uOWSJhkp","d":{"Что это":"Фотопортрет, файл «Всеволод Вишневский.jpg», 1200×1200 px. Кейс исследования: уточнение даты по униформе.","Название":"Портрет советского писателя, драматурга В.В. Вишневского","Датировка":{"Диапазон":"1943–1945 гг.","Обоснование":"В аннотации архива указано [1941-1945 гг.]. Наличие погон на кителе указывает на дату съёмки не ранее января 1943 года, когда в Вооружённых Силах СССР были введены персональные погоны."},"Композиция":"Поясной портрет, один человек, ракурс в три четверти влево, взгляд направлен в сторону от камеры. Мужчина сидит за столом.","Опись объектов":["Военная форма одежды (китель офицера ВМФ СССР)","Погоны капитана 1-го ранга / полковника","Нарукавные знаки различия (галуны и звезда на рукаве)","Орденские планки и медали на груди","Край стола на переднем плане","Нейтральный фон студии"],"Персоны":[{"Индекс":"Персона №1","Имя":"Вишневский Всеволод Витальевич","Статус идентификации":"Подтверждено титром архива и иконографией","Уверенность":"Высокая","Основание":"Текстовая аннотация РГАКФД в кадре, полная иконографическая идентичность советскому писателю В.В. Вишневскому."}],"Надписи 4А (подлинные)":["Текст аннотации в левом верхнем углу: «Портрет советского писателя, драматурга В.В. Вишневского. [1941-1945 гг.] Фотограф: М.С. Наппельбаум РГАКФД. Арх.№ 4-948»"],"Водяные знаки 4Б":["Повторяющийся полупрозрачный защитный водяной знак «РГАКФД» по всему полю снимка","Логотип «РГАКФД rgakfd.ru» в правом нижнем углу"],"Ключевые слова":["Всеволод Вишневский","М.С. Наппельбаум","РГАКФД","советский писатель","драматург","Великая Отечественная война","ВМФ СССР","капитан 1 ранга","военная форма","студийный портрет"],"Проверка в архивах":["Проверка описей фонда 1038 (В.В. Вишневский) в РГАЛИ","Запрос по учетному номеру 4-948 в каталоге РГАКФД"],"Запись каталога":{"Название":"Портрет советского писателя, драматурга В.В. Вишневского","Дата":"1943–1945 гг.","Описание":"Студийный поясной портрет советского писателя и драматурга В.В. Вишневского в повседневном кителе офицера ВМФ СССР с погонами и наградами. Фотограф М.С. Наппельбаум.","Персоналии":"Вишневский Всеволод Витальевич, Наппельбаум Моисей Соломонович","Шифр":"РГАКФД. Арх.№ 4-948"}}},{"m":"photo","i":"ФШ","t":"Ф. Шаляпин","g":"1OkbZ5Y3xC8scHsA9qYtqOmqh___8S6vn","d":{"Паспорт документа (карточка каталога)":{"Название":"Ф. И. Шаляпин в роли Бориса Годунова: в рост, в царском облачении, со скипетром и державой","Дата":"не указана (на Викискладе: Unknown date)","Место":"Санкт-Петербург","Автор":"Карл Булла","Формат":"JPEG, 776×1089 px","Первоисточник":"Викисклад; скан Zeno.org","Шифр":"Zeno.org, ID 2000185707X","Правовой статус":"Общественное достояние (отметка Викисклада)"},"Название":"Ф. И. Шаляпин в роли Бориса Годунова в одноимённой опере М. П. Мусоргского. Ростовой сценический портрет","Датировка":{"Диапазон":"1900–1915 гг.","Обоснование":"Характерный сценический костюм и грим Ф. И. Шаляпина в роли Бориса Годунова (коронационное платно, скипетр, держава, шапка Мономаха), исполнявшейся артистом в Большом и Мариинском театрах, а также в рамках «Русских сезонов» С. П. Дягилева (с 1908 г.); тип полиграфической печати начала XX века."},"Композиция":"Одиночный ростовой портрет. Фигура артиста расположена по центру кадра во весь рост, ракурс анфас с легким поворотом головы влево. Фон нейтральный, темный.","Опись объектов":["Сценический костюм русского царя XVI–XVII вв. (платно, расшитое орнаментом и драгоценными камнями)","Накладные царские бармы с шитьем и иконными медальонами","Шапка Мономаха с меховой оторочкой и крестом","Скипетр в правой руке","Держава в левой руке","Сценический грим (борода, усы)","Дефекты носителя: растровое зерно типографской репродукции, контрастность сглажена"],"Персоны":[{"Индекс":"Персона №1 [центр]","Имя":"Шаляпин Фёдор Иванович (в роли Бориса Годунова)","Статус идентификации":"Подтверждено иконографией","Уверенность":"Высокая","Основание":"Сравнительно-иконографический анализ: характерные антропометрические черты лица Ф. И. Шаляпина, узнаваемый сценический костюм и регалии царя Бориса Годунова из его репертуара."}],"Надписи 4А (подлинные)":[],"Водяные знаки 4Б":[],"Ключевые слова":["Фёдор Шаляпин","Борис Годунов","опера","Модест Мусоргский","сценический портрет","коронационное одеяние","шапка Мономаха","скипетр","держава","русский театр","начало XX века","фотопортрет"],"Проверка в архивах":["Поиск оригинального негатива/отпечатка в РГАЛИ (фонд 908 — Ф. И. Шаляпин; фонд 2427 — Музей ГАБТ).","Сверка с иконографической коллекцией Государственного центрального театрального музея им. А. А. Бахрушина (ГЦТМ).","Сравнительный анализ с известными снимками фотоателье К. К. Буллы и С. М. Прокудина-Горского 1900–1910-х гг."],"Запись каталога":{"Название":"Ф. И. Шаляпин в роли Бориса Годунова в одноимённой опере М. П. Мусоргского","Дата":"1900–1915 гг.","Описание":"Ростовой сценический портрет артиста в коронационном одеянии и с царскими регалиями (шапка Мономаха, платно, скипетр, держава).","Персоналии":"Шаляпин Фёдор Иванович","Шифр":"Не установлено"},"Правило «персона против роли»":"Промпт v2.0 отдельно проверяет грим, парик и костюм. Облик на снимке принадлежит сценическому образу: это не портрет царя XVI века и не повседневный облик певца."}},{"m":"audio","i":"ДШ","t":"Д. Шостакович, 1941","f":"1ESU-7Sa-NjuYpLSQMuTxMJU7h9lFA4Ox","g":"1MGbu1UDN-iASzilpDWrk5DfCiHyxwsyr","d":{"Паспорт документа (карточка каталога)":{"Название":"Из выступления на Ленинградском радио, 16 сентября 1941 года","Дата":"16.09.1941","Место":"Ленинград, Ленинградское радио","Исполнитель":"Д. Д. Шостакович (выступление)","Формат":"Аудиотрек AAC / M4A, ≈128 кбит/с, 44,1 кГц","Длительность":"00:00:56","Первоисточник":"АО «Фирма Мелодия», альбом «Говорит Дмитрий Шостакович»","Шифр":"YouTube ID zcvVN8SuVvg","Правовой статус":"℗ АО «Фирма Мелодия»; свободное прослушивание на YouTube","Примечание":"Запись из осаждённого города. По данным YouTube, альбом выпущен в 1979 г."},"Класс дорожки":"Речь","Носитель и разборчивость":{"Носитель":"Радиоэфир / грампластинка (архивная фонограмма)","Разборчивость":"Высокая, присутствуют характерные шумы и треск фонограммы","Исполнители (гипотеза)":"Дмитрий Дмитриевич Шостакович"},"Расшифровка":[{"Время":"00:00","Спикер":"Дмитрий Шостакович","Текст":"Час тому назад я закончил партитуру двух частей большого симфонического сочинения. Если это сочинение мне удастся написать хорошо, удастся закончить третью и четвёртую части, то тогда можно будет назвать это сочинение Седьмой симфонией. Для чего я сообщаю об этом? Для того, чтобы радиослушатели, которые слушают меня сейчас, знали, что жизнь нашего города идёт нормально. Все мы несём сейчас свою боевую вахту. Советские музыканты, мои дорогие и многочисленные соратники по оружию, мои друзья! Помните, что сейчас нашему искусству грозит великая опасность. Будем же защищать нашу музыку, будем же честно и самоотверженно работать."}],"Канонический текст для сверки":"Час тому назад я закончил партитуру двух частей большого симфонического сочинения. Если это сочинение мне удастся написать хорошо, удастся закончить третью и четвёртую части, то тогда можно будет назвать это сочинение Седьмой симфонией. Для чего я сообщаю об этом? Для того, чтобы радиослушатели, которые слушают меня сейчас, знали, что жизнь нашего города идет нормально. Все мы несем сейчас свою боевую вахту. Советские музыканты, мои дорогие и многочисленные соратники по оружию, мои друзья! Помните, что сейчас нашему искусству грозит великая опасность. Будем же защищать нашу музыку, будем же честно и самоотверженно работать.","Риски и места для проверки":["[ФАКТ] Оратор — композитор Д. Д. Шостакович.","[ФАКТ] Речь посвящена работе над Седьмой («Ленинградской») симфонией в сентябре 1941 года."],"Запись каталога":{"Название":"Выступление Д. Д. Шостаковича по Ленинградскому радио","Дата":"16 сентября 1941 г.","Описание":"Выступление композитора Д. Д. Шостаковича перед радиослушателями Ленинграда о написании первых двух частей Седьмой симфонии и работе в осаждённом городе.","Шифр":"Не установлено"}}},{"m":"audio","i":"СЕ","t":"С. Есенин, валик 1922","f":"1-P8vRRQS_YFLWQj_KkwjtgyW69kCIPRX","g":"1FjqWWRfI4t6wAleg3aQTbExBmntvdZPN","d":{"Паспорт документа (карточка каталога)":{"Название":"Стихотворение «Исповедь хулигана» (1920), читает автор: фрагмент","Дата":"11.01.1922 (встречается и датировка 1921)","Место":"Москва, Богословский переулок (квартира Есенина)","Запись":"С. И. Бернштейн, фонограф","Формат":"MP3, 128 кбит/с, 44,1 кГц","Длительность":"00:01:26","Первоисточник":"Сайт «Старое радио»","Шифр":"staroeradio.ru, аудио № 10858","Правовой статус":"Общественное достояние по сроку (автор умер в 1925 г.)","Примечание":"Запись на восковой валик фонографа. На сайте год записи не указан."},"Класс дорожки":"декламация","Носитель и разборчивость":{"Носитель":"Грампластинка / архивная звукозапись (1921 г.)","Разборчивость":"Удовлетворительная (высокий уровень шума поверхности, специфическая экспрессивная манера авторского чтения)","Исполнители (гипотеза)":"Сергей Есенин"},"Расшифровка":[{"Время":"00:00","Спикер":"Сергей Есенин","Текст":"Хорошо намыленным и чесаным"},{"Время":"00:05","Спикер":"Сергей Есенин","Текст":"Головой, как керосиновая лампа на плечах."},{"Время":"00:11","Спикер":"Сергей Есенин","Текст":"Ваших душ безлиственную осень"},{"Время":"00:16","Спикер":"Сергей Есенин","Текст":"Мне нравится в потёмках освещать."},{"Время":"00:21","Спикер":"Сергей Есенин","Текст":"Мне нравится, когда камушки брани"},{"Время":"00:25","Спикер":"Сергей Есенин","Текст":"Летят в меня, как град рыгающих разрывов."},{"Время":"00:30","Спикер":"Сергей Есенин","Текст":"Я только крепче жму тогда руками"},{"Время":"00:36","Спикер":"Сергей Есенин","Текст":"Моих волос качнувшийся пузырь."},{"Время":"00:41","Спикер":"Сергей Есенин","Текст":"Так хорошо тогда мне вспоминать"},{"Время":"00:46","Спикер":"Сергей Есенин","Текст":"Заросший пруд и выпь волнистый хрип,"},{"Время":"00:51","Спикер":"Сергей Есенин","Текст":"Что где-то у меня живут отец и мать,"},{"Время":"00:56","Спикер":"Сергей Есенин","Текст":"Которым наплевать на все мои стихи,"},{"Время":"01:01","Спикер":"Сергей Есенин","Текст":"Которым дорог я, как поле и как плоть,"},{"Время":"01:10","Спикер":"Сергей Есенин","Текст":"Как дождик, что весной размягчает зеленя."},{"Время":"01:16","Спикер":"Сергей Есенин","Текст":"Они бы вилами пришли вас заколоть"},{"Время":"01:21","Спикер":"Сергей Есенин","Текст":"За каждый крик ваш, брошенный в меня."}],"Канонический текст для сверки":"Хорошо намыленным и чесаным\nГоловой, как керосиновая лампа на плечах.\nВаших душ безлиственную осень\nМне нравится в потёмках освещать.\nМне нравится, когда камушки брани\nЛетят в меня, как град рыгающих разрывов.\nЯ только крепче жму тогда руками\nМоих волос качнувшийся пузырь.\n\nТак хорошо тогда мне вспоминать\nЗаросший пруд и выпи волнистый хрип,\nЧто где-то у меня живут отец и мать,\nКоторым наплевать на все мои стихи,\nКоторым дорог я, как поле и как плоть,\nКак дождик, что весной размягчает зеленя.\nОни бы вилами пришли вас заколоть\nЗа каждый крик ваш, брошенный в меня.","Риски и места для проверки":["Характерное авторское скандирование и раскатистое произношение некоторых гласных и согласных звуков.","Высокий уровень артефактов и шумов ранней звукозаписи."],"Запись каталога":{"Название":"С. А. Есенин читает стихотворение «Исповедь хулигана» (отрывок)","Дата":"1921","Описание":"Историческая фонозапись авторского чтения С. А. Есенина в Государственном институте слова","Шифр":"Не установлено"},"Базовый ASR без промпта":"«Донорожная идунь, мячолканный, Коловой, как и родиновая, нам пана в плечах…»"}},{"m":"video","i":"АТ","t":"А. Тарковский, «Зеркало»","f":"1hH5cONaiUE89GeyvjtosmUij6K2qodax","g":"1T4mtQPXKV3qmu2AZKOuNJJU8GIZg9noY","d":{"Паспорт документа (карточка каталога)":{"Название":"«Зеркало» (читает Арсений Тарковский): сцена из фильма, за кадром стихотворение «Первые свидания» в авторском чтении","Дата":"1974 (год фильма)","Место":"Москва, киностудия «Мосфильм»","Авторы":"Андрей Тарковский (режиссёр); стихи Арсения Тарковского","Действующие лица":"голос А. А. Тарковского за кадром; в кадре М. Б. Терехова","Формат":"MP4, 480p (640×480)","Длительность":"00:03:21","Первоисточник":"YouTube, канал MosfilmNews («Мосфильм»)","Шифр":"YouTube ID 8CC5Il6xOJo","Правовой статус":"Авторское право (Киноконцерн «Мосфильм»), свободный просмотр","Примечание":"Английские субтитры с текстом стихотворения. Опубликовано 04.04.2012."},"Краткое содержание":"Фрагмент из художественного фильма «Зеркало» (1974). В кадре — актриса М. Б. Терехова в сельском пейзаже (у деревянной изгороди и у края поля), за кадром звучит авторское чтение стихотворения «Первые свидания» голосом Арсения Тарковского. Ключевая исследовательская коллизия: «лицо в кадре ≠ голос за кадром».","Расшифровка":[{"Время":"00:00","Канал":"за кадром — авторское чтение","Спикер":"А. А. Тарковский","Текст":"Свиданий наших каждое мгновенье мы праздновали, как богоявленье, одни на целом свете. Ты была смелей и легче птичьего крыла, по лестнице, как головокруженье, через ступень сбегала и вела сквозь влажную сирень в свои владенья с той стороны зеркального стекла…"}],"Опись визуального ряда":[{"Время":"00:00","Описание":"Женщина (М. Б. Терехова) сидит на деревянной изгороди на фоне поля и деревьев, в кадре прохожий уходит по тропе сквозь высокую траву; порывы ветра колышут поле.","Персоны":"М. Б. Терехова (в кадре); А. А. Тарковский (только голос за кадром)"}],"Текст в кадре":{"3А интертитры и вывески":[],"3Б телевизионные титры":[],"3В водяные знаки и таймкоды":["Английские субтитры с переводом стихотворения в нижней части кадра"]},"Датировка":{"Оригинал":"1974, к/ф «Зеркало» (Мосфильм)","Передача или монтаж":"04.04.2012, публикация на YouTube (MosfilmNews)"},"Разбор":["Двухканальная разметка исключает приписывание закадрового голоса актрисе в кадре","Для видео звук и изображение дают разные персоны, поэтому их нужно разбирать раздельно"],"Ключевые слова":["Тарковский","Зеркало","Первые свидания","Терехова","Мосфильм","закадровый голос","1974"],"Запись каталога":{"Название":"«Зеркало» (сцена у изгороди со стихотворением «Первые свидания»)","Дата":"1974","Описание":"Фрагмент фильма А. А. Тарковского: визуальный ряд с М. Б. Тереховой и закадровое авторское чтение А. А. Тарковского.","Шифр":"YouTube ID 8CC5Il6xOJo"}}},{"m":"video","i":"ИС","t":"И. Смоктуновский","f":"154bGhJWYrBSMnxZCgKnzn5WMQFIarqR1","g":"1bMvrVpOvKRkgr1G4cT8Lsk8cpTkRmval","d":{"Паспорт документа (карточка каталога)":{"Название":"Сцена в пивной из фильма «Берегись автомобиля»: разговор Юрия Деточкина и следователя Подберёзовикова","Дата":"1966 (год фильма)","Место":"Москва, киностудия «Мосфильм»","Режиссёр":"Эльдар Рязанов","Действующие лица":"И. М. Смоктуновский (Юрий Деточкин), О. Н. Ефремов (Максим Подберёзовиков)","Формат":"MP4, до 2160p (4K)","Длительность":"00:06:31","Первоисточник":"YouTube, официальный канал «Киноконцерн Мосфильм»","Шифр":"YouTube ID PGr-NddVue0, метка 1:07:52","Правовой статус":"Авторское право (Киноконцерн «Мосфильм»), свободный просмотр","Примечание":"Сцена идёт с 1:07:52 по 1:14:23 (весь фильм 1:33:00). Опубликовано 27.09.2024."},"Краткое содержание":"Диалог двух героев в пивной. В кадре Смоктуновский и Ефремов.","Расшифровка (фрагмент из исследования)":[{"Время":"—","Канал":"в кадре — синхрон","Спикер":"Спикер 1 / Спикер 2 (диалог)","Текст":"— Сколько вы продали автомобилей? — Четыре. — Допустим, четыре. Приличная сумма, целое состояние…"}],"Текст в кадре":{"3А вывески":["«БАР»"]},"Уверенность модели":"0,70","Разбор":["Диалог двух говорящих: ИИ должен разделять реплики по спикерам","Вывеска «БАР» читается как OCR-текст в кадре (3А)"],"Ключевые слова":["Смоктуновский","Ефремов","Берегись автомобиля","Рязанов","Мосфильм","диалог","1966"]}}];
+var IC={photo:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="9" cy="10" r="1.6"/><path d="M3 17l5-4 4 3 3-2 6 4"/></svg>',audio:'<svg viewBox="0 0 24 24" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 10v4M8 6v12M12 3v18M16 8v8M20 11v2"/></svg>',video:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg>'};
+var TY={photo:["ФОТО","#d7341f"],audio:["АУДИО","#1f7a5c"],video:["ВИДЕО","#2b57b8"]};
+function bars(){var s='<svg class="aw" viewBox="0 0 60 24" preserveAspectRatio="none">';[6,12,18,10,22,14,8,20,12,6,16,22,10,14,8,18,12,6,10,4].forEach(function(v,i){s+='<rect x="'+(i*3+.5)+'" y="'+(12-v/2)+'" width="1.6" height="'+v+'" rx=".8" fill="#fff"/>'});return s+'</svg>'}
+var PLAY='<i class="pl"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#000a"/><path d="M10 8l6 4-6 4z" fill="#fff"/></svg></i>';
+var G=[["Gemini"],["Qwen 3.8"],["Whisper v3"],["GPT-OSS 120B"]],mode=null,cur=null,file=null,url="https://generativelanguage.googleapis.com",tiles=[];
+try{$("k").value=localStorage.getItem("gk")||""}catch(e){}
+function th(g,w){return "https://drive.google.com/thumbnail?id="+g+"&sz=w"+w}
+function tile(c,x,y){var t=h("div","tile "+c);t.dataset.x=x;t.dataset.y=y;return t}
+var LG={"Gemini":'<svg viewBox="0 0 24 24"><defs><linearGradient id="gg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#4285f4"/><stop offset=".55" stop-color="#9b72cb"/><stop offset="1" stop-color="#d96570"/></linearGradient></defs><path d="M12 1.5C12.6 7.8 16.2 11.4 22.5 12 16.2 12.6 12.6 16.2 12 22.5 11.4 16.2 7.8 12.6 1.5 12 7.8 11.4 11.4 7.8 12 1.5Z" fill="url(#gg)"/></svg>',
+"GPT-OSS 20B":'<svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" fill="#5c5c5c"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="#fff" stroke-width="2"/></svg>',
+"GPT-OSS 120B":'<svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" fill="#3b3b3b"/><circle cx="12" cy="12" r="5" fill="none" stroke="#fff" stroke-width="2"/><path d="M12 7v10M7 12h10" stroke="#fff" stroke-width="1.6"/></svg>',
+"Qwen 3.8":'<svg viewBox="0 0 24 24"><path d="M12 1.8l8.8 5.1v10.2L12 22.2 3.2 17.1V6.9z" fill="#615ced"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="#fff" stroke-width="2"/><path d="M13.6 13.6l3 3" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>',
+"Whisper v3":'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="#10a37f"/><path d="M7 12v0M10 8.5v7M13 6.5v11M16 9.5v5M19 11v2" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>',
+"Llama 3.3":'<svg viewBox="0 0 24 24"><path d="M12 1.8l8.8 5.1v10.2L12 22.2 3.2 17.1V6.9z" fill="#615ced"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="#fff" stroke-width="2"/><path d="M13.6 13.6l3 3" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>'};
+var L=[["g",0,-84,"Gemini"],["g",0,-58,"Qwen 3.8"],["m","photo",-28],["m","audio",0],["m","video",28],["g",0,58,"Whisper v3"],["g",0,84,"GPT-OSS 120B"]];
+L.forEach(function(a){var t=h("div","tile"+(a[0]==="g"?" gh":""));t.dataset.a=a[2];if(a[0]==="m"){t.dataset.m=a[1];t.innerHTML=IC[a[1]]+"<span>"+M[a[1]].n+"</span>";t.onclick=function(){setMode(a[1])}}else{t.innerHTML=(LG[a[3]]||"")+"<span>"+a[3]+"</span>";t.onclick=function(){openLab(a[3])}}t.dataset.s=a[0]==="m"?130:100;t.dataset.side="l";$("gl").appendChild(t);tiles.push(t)});
+X.forEach(function(x,i){var c=TY[x.m][1],t=h("div","tile ex t-"+x.m);t.dataset.a=(i-2.5)*26;t.dataset.s=112;t.dataset.side="r";
+t.innerHTML="<b>"+(x.m==="audio"?"♪":x.i)+"</b><span>"+x.t+"</span>"+(x.m==="video"?'<i class="fl l"></i><i class="fl r"></i>'+PLAY:"")+'<em class="bd" style="background:'+c+'">'+IC[x.m]+TY[x.m][0]+"</em>";
+var src=x.m==="photo"?x.g:x.m==="video"?x.f:null;
+if(src){var im=h("img","ph");im.loading="lazy";im.decoding="async";im.referrerPolicy="no-referrer";im.alt="";im.onload=function(){t.classList.add("hp")};im.onerror=function(){im.remove()};im.src=th(src,300);t.insertBefore(im,t.firstChild)}
+t.onclick=function(){showEx(x)};$("gr").appendChild(t);tiles.push(t)});
+function lay(){var st=$("stage"),W=st.clientWidth,H=st.clientHeight,m=W<860;st.classList.toggle("m",m);
+tiles.forEach(function(t,i){if(m){t.style.cssText="";return}var R=Math.min(330,(H/2-100)/.995),a=+t.dataset.a*Math.PI/180,s=Math.round(+t.dataset.s*Math.min(1,R/315)),sh=Math.min(R*(1-Math.cos(a)),W/2-300-60),sd=t.dataset.side==="l"?-1:1;
+var x=W/2+sd*(300+0)+sd*sh*-1*-1;x=W/2+sd*(300+sh);var y=H/2+R*Math.sin(a)-s/2;t.style.cssText="width:"+s+"px;height:"+s+"px;left:"+(x-s/2)+"px;top:"+y+"px;transform:rotate("+(((t.dataset.a*7)%24)-12)+"deg)"})}
+window.addEventListener("resize",lay);window.addEventListener("load",lay);lay();setTimeout(lay,120);
+function setMode(k){mode=k;document.body.dataset.mode=k;tiles.forEach(function(t){t.classList.toggle("sel",t.dataset.m===k)});
+$("ck").textContent=M[k].n;$("ct").textContent=M[k].c;$("cd").textContent=M[k].d;$("up").disabled=false;$("up").textContent="Загрузить "+({photo:"фото",audio:"аудио",video:"видео"}[k])}
+$("up").onclick=function(){$("f").accept=M[mode].a;$("f").value="";$("f").click()};
+$("f").onchange=function(e){go(e.target.files[0])};
+var dr=$("card");["dragover","dragenter"].forEach(function(e){dr.addEventListener(e,function(x){x.preventDefault();$("drop").classList.add("on")})});
+["dragleave","drop"].forEach(function(e){dr.addEventListener(e,function(x){x.preventDefault();$("drop").classList.remove("on")})});
+dr.addEventListener("drop",function(e){var f=e.dataTransfer.files[0];if(!f)return;var k=f.type.split("/")[0];if(M[k]){setMode(k);go(f)}});
+function view(v){["home","result","lab","catalog","method","folders"].forEach(function(i){$(i).classList.toggle("on",i===v)});window.scrollTo(0,0);if(v==="home"){document.body.classList.remove("hasf");$("bf").innerHTML=""}}
+$("back").onclick=function(){view("home")};
+function head(k,name){$("rb").textContent=M[k].n;$("rn").textContent=name;$("rs").innerHTML="";$("pv").innerHTML=""}
+function mime(f){var m={mp3:"audio/mpeg",wav:"audio/wav",m4a:"audio/mp4",ogg:"audio/ogg",flac:"audio/flac",mp4:"video/mp4",mov:"video/quicktime",webm:"video/webm"};return f.type||m[f.name.split(".").pop().toLowerCase()]||"application/octet-stream"}
+function b64(f){return new Promise(function(r,j){var x=new FileReader();x.onload=function(){r(x.result.split(",")[1])};x.onerror=j;x.readAsDataURL(f)})}
+var PROXY="/api";
+function gkey(){return PROXY?"proxy":$("k").value.trim()}
+async function genCall(model,key,body){var r,j;try{r=PROXY?await fetch(PROXY+"/generate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:model,body:body})}):await fetch(url+"/v1beta/models/"+model+":generateContent?key="+key,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});j=await r.json()}catch(e){throw new Error(PROXY?"Не удалось связаться с сервером-прокси.":"Нет связи с Gemini. Проверьте интернет и ключ.")}if(j&&j.error&&/quota|exceeded|limit: 20/i.test(j.error.message||"")&&model==="gemini-3.6-flash"){return genCall("gemini-3.8-flash",key,body)}return j}
+async function up(f,k,say){say("Загрузка файла в Gemini…");var j;
+if(PROXY){var r0=await fetch(PROXY+"/upload",{method:"POST",headers:{"X-Mime":mime(f)},body:f}),o=await r0.json();if(o.error)throw new Error(o.error.message||o.error);j=o.file}
+else{var s=await fetch(url+"/upload/v1beta/files?key="+k,{method:"POST",headers:{"X-Goog-Upload-Protocol":"resumable","X-Goog-Upload-Command":"start","X-Goog-Upload-Header-Content-Length":f.size,"X-Goog-Upload-Header-Content-Type":mime(f),"Content-Type":"application/json"},body:JSON.stringify({file:{display_name:"demo"}})});
+var u=s.headers.get("x-goog-upload-url");if(!u)throw new Error("Не удалось начать загрузку файла");var r=await fetch(u,{method:"POST",headers:{"X-Goog-Upload-Offset":"0","X-Goog-Upload-Command":"upload, finalize"},body:f});j=(await r.json()).file}
+for(var i=0;i<60&&j.state==="PROCESSING";i++){say("Gemini обрабатывает файл…");await new Promise(function(z){setTimeout(z,3000)});j=await(await fetch(PROXY?PROXY+"/file?name="+encodeURIComponent(j.name):url+"/v1beta/"+j.name+"?key="+k)).json()}
+if(j.state!=="ACTIVE")throw new Error("Файл не обработан: "+j.state);return{fileData:{mimeType:mime(f),fileUri:j.uri}}}
+var LAST_UPLOADED_FILE=null,LAST_UPLOADED_KIND="";
+function prev(f,k){LAST_UPLOADED_FILE=f;LAST_UPLOADED_KIND=k;var u=URL.createObjectURL(f),pv=$("pv");pv.innerHTML="";
+if(k==="photo"){var i=h("img");i.src=u;pv.appendChild(i);$("bf").innerHTML='<img src="'+u+'" alt="">';document.body.classList.add("hasf")}
+else if(k==="video"){var v=h("video");v.src=u;v.controls=true;pv.appendChild(v);$("bf").innerHTML='<video src="'+u+'" autoplay muted loop playsinline></video>';document.body.classList.add("hasf")}
+else{pv.appendChild(h("div","big","♪"));var a=h("audio");a.src=u;a.controls=true;a.style.marginTop="12px";pv.appendChild(a);document.body.classList.remove("hasf")}}
+function render(v){var d=h("div");
+if(Array.isArray(v)){if(!v.length)return d;if(typeof v[0]!=="object"){var u=h("ul");v.forEach(function(x){u.appendChild(h("li",0,x))});return u}
+v.forEach(function(o){if(o["Время"]!=null&&(o["Текст"]||o["Описание"])){var r=h("div","tl");r.appendChild(h("div","tm",o["Время"]));var b=h("div");var sp=[o["Спикер"],o["Канал"],o["Персоны"]].filter(Boolean).join(" · ");if(sp)b.appendChild(h("div","sp",sp));b.appendChild(h("div",0,o["Текст"]||o["Описание"]));r.appendChild(b);d.appendChild(r)}else{var it=h("div","item");it.appendChild(render(o));d.appendChild(it)}});return d}
+if(v&&typeof v==="object"){var dl=h("dl");Object.keys(v).forEach(function(k){if(v[k]===""||v[k]==null||(Array.isArray(v[k])&&!v[k].length))return;dl.appendChild(h("dt",0,k));var dd=h("dd");dd.appendChild(render(v[k]));dl.appendChild(dd)});return dl}
+return h("p",0,String(v))}
+var SB=null,LSB=null;
+function postRating(rec){return fetch(PROXY+"/rating",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(rec)}).then(function(r){return r.json()}).then(function(j){return!j.error}).catch(function(){return false})}
+function sharedBox(){var c=h("div","sec");c.appendChild(h("h3",0,"Общая таблица оценок"));fillShared(c);return c}
+function fillShared(c){c.querySelectorAll(".tw").forEach(function(n){n.remove()});var w=h("div","tw");w.appendChild(h("div","mut","Загрузка…"));c.appendChild(w);
+fetch(PROXY+"/ratings").then(function(r){return r.json()}).then(function(a){if(a.error)throw new Error(a.error.message);w.innerHTML="";if(!a.length){w.appendChild(h("div","mut","Оценок пока нет."));return}
+var g={},avg=function(x){var v=Object.keys(x.scores).map(function(q){return x.scores[q]});return v.length?v.reduce(function(p,q){return p+q},0)/v.length:0};
+a.forEach(function(x){var k=(x.engine||"—")+(x.model?" · "+x.model:""),v=avg(x);if(!v)return;g[k]=g[k]||[0,0];g[k][0]+=v;g[k][1]++});
+w.appendChild(h("div","mut","Всего оценок: "+a.length+". Средний балл: "+Object.keys(g).map(function(k){return k+" — "+(g[k][0]/g[k][1]).toFixed(1)+" ("+g[k][1]+")"}).join("; ")));
+var t=h("table","sm"),tr=h("tr");["Дата","Эксперт","Тип","Документ","Нейросеть","Ср.","Комментарий"].forEach(function(x){tr.appendChild(h("th",0,x))});t.appendChild(tr);
+a.slice(0,50).forEach(function(x){var q=h("tr"),v=avg(x);[new Date(x.ts).toLocaleDateString("ru"),x.expert||"—",(M[x.mode]||{}).n||x.mode,x.name,x.engine||"—",v?v.toFixed(1):"—",x.comment||""].forEach(function(z){q.appendChild(h("td",0,z))});t.appendChild(q)});
+var sc=h("div");sc.style.cssText="overflow-x:auto;margin-top:10px";sc.appendChild(t);w.appendChild(sc);var l=h("a","pill g","Скачать таблицу (CSV)");l.href=PROXY+"/ratings.csv";l.style.marginTop="12px";w.appendChild(l)}).catch(function(e){w.innerHTML="";w.appendChild(h("div","mut","Не удалось загрузить общую таблицу: "+e.message))})}
+var KR=["Точность","Полнота","Контроль выдумок","Полезность"],RHK="archh";
+function getRH(){try{return JSON.parse(localStorage.getItem(RHK)||"[]")}catch(e){return[]}}
+function saveRes(rec){try{var a=getRH().filter(function(x){return x.id!==rec.id});a.unshift(rec);localStorage.setItem(RHK,JSON.stringify(a.slice(0,30)))}catch(e){}}
+function avgR(rec){var v=KR.map(function(k){return rec.scores&&rec.scores[k]}).filter(Boolean);return v.length?(v.reduce(function(a,b){return a+b},0)/v.length).toFixed(1):""}
+function renderRH(box){box.querySelectorAll(".hl").forEach(function(n){n.remove()});var a=getRH(),l=h("div","hl");if(!a.length)l.appendChild(h("div","mut","Пока пусто. Сохраните оценку, и результат появится здесь."));
+a.forEach(function(x){var b=h("button","hi",new Date(x.ts).toLocaleString("ru")+" · "+M[x.mode].n+" · "+x.name+(avgR(x)?" · оценка "+avgR(x):""));b.onclick=function(){openRec(x)};l.appendChild(b)});box.appendChild(l)}
+function openRec(rec){document.body.dataset.mode=rec.mode;head(rec.mode,rec.name);$("pv").appendChild(h("div","big",rec.name.slice(0,2).toUpperCase()));$("pv").appendChild(h("div","t","Сохранённый результат от "+new Date(rec.ts).toLocaleString("ru")));view("result");show(rec.data,rec.mode,"Сохранённый результат. Оценку можно изменить и сохранить снова.",rec)}
+function expBlock(data,k,rec0){var rec=rec0||{id:Date.now().toString(36),ts:new Date().toISOString(),mode:k,name:$("rn").textContent,data:data,scores:{},comment:""},c=h("div","sec"),g=h("div","sc"),sel={};c.appendChild(h("h3",0,"Экспертная оценка (1–5)"));var nm=h("input");nm.placeholder="Ваше имя (эксперт)";try{nm.value=localStorage.getItem("archname")||""}catch(e){}nm.style.cssText="width:100%;padding:9px;border:1px solid #0003;font:13px system-ui;margin-bottom:10px";c.appendChild(nm);
+KR.forEach(function(n){var l=h("label",0,n),s=h("select");["","1","2","3","4","5"].forEach(function(v){var o=h("option",0,v||"—");o.value=v;s.appendChild(o)});s.value=rec.scores[n]||"";sel[n]=s;l.appendChild(s);g.appendChild(l)});c.appendChild(g);
+var ta=h("textarea");ta.placeholder="Комментарий исследователя, ошибки, замечания…";ta.value=rec.comment||"";c.appendChild(ta);var sv=h("button","pill g","Сохранить оценку");sv.style.marginTop="10px";
+sv.onclick=function(){rec.scores={};KR.forEach(function(n){if(sel[n].value)rec.scores[n]=+sel[n].value});rec.comment=ta.value;rec.expert=nm.value.trim();try{localStorage.setItem("archname",rec.expert)}catch(e){}saveRes(rec);var hb=$("rhb");if(hb)renderRH(hb);sv.textContent="Сохранено";if(PROXY)postRating({id:rec.id,ts:rec.ts,expert:rec.expert,mode:rec.mode,name:rec.name,engine:"Gemini",model:$("m").value.trim(),scores:rec.scores,comment:rec.comment}).then(function(ok){sv.textContent=ok?"Сохранено и отправлено в общую таблицу":"Сохранено на этом компьютере, в общую таблицу отправить не удалось";if(ok&&SB)fillShared(SB)})};c.appendChild(sv);return c}
+var LAST_RES=null;
+function show(data,k,note,rec){LAST_RES={data:data,k:k,name:$("rn").textContent};var rs=$("rs");rs.innerHTML="";if(note)rs.appendChild(h("div","sec",note)).style.cssText="font:13px system-ui;color:#5d574d";
+Object.keys(data).forEach(function(key){var v=data[key];if(v===""||v==null)return;var s=h("div","sec");s.appendChild(h("h3",0,key));s.appendChild(render(v));rs.appendChild(s)});
+var p=h("details","pr");p.appendChild(h("summary",0,"Использованный промпт"));p.appendChild(h("pre",0,M[k].p));rs.appendChild(p);
+var a=h("div","a");[["Скопировать",function(){navigator.clipboard.writeText(JSON.stringify(data,null,2))}],["Скачать .json",function(){var l=h("a");l.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));l.download="результат.json";l.click()}]].forEach(function(x){var b=h("button","pill g",x[0]);b.onclick=x[1];a.appendChild(b)});
+if(!rec&&!($("rn").textContent||"").endsWith("— пример")){
+  var box=h("div","savebox");
+  var z0=data["Запись каталога"]||{},prs0=data["Персоны"]||[];
+  var detP=(z0["Персоналии"]&&z0["Персоналии"]!=="Не установлено"?z0["Персоналии"]:"")||(Array.isArray(prs0)&&prs0[0]&&prs0[0]["Имя"]&&prs0[0]["Имя"]!=="Не установлено"?prs0[0]["Имя"]:"")||"";
+  var inp=h("input");inp.id="cat_person_inp";inp.placeholder="Имя папки / персоны (напр. Андрей Белый)";inp.value=detP;inp.setAttribute("list","cat_folders_list");
+  var dl=h("datalist");dl.id="cat_folders_list";
+  (typeof getUFolders==="function"?getUFolders():[]).forEach(function(fl){var o=h("option");o.value=fl.name;dl.appendChild(o)});
+  var sb=h("button","pill","Сохранить в папку и каталог");
+  sb.onclick=function(){saveToCat(data,k,$("rn").textContent,sb,inp.value)};
+  box.appendChild(inp);box.appendChild(dl);box.appendChild(sb);a.appendChild(box);
+}
+$("pv").appendChild(a)}
+function fullCard(x){var id=x.f||x.g,c=h("div","sec");
+c.appendChild(h("h3",0,"Оригинал документа"));
+c.appendChild(h("p",0,"Выше зафиксирован готовый результат анализа ИИ и карточка каталога для этого примера."));
+var r=h("div","row2"),a1=h("a","pill g","Скачать оригинал"),a2=h("a","pill g","Открыть на Диске");a1.href="https://drive.google.com/uc?export=download&id="+id;a2.href="https://drive.google.com/file/d/"+id+"/view";[a1,a2].forEach(function(a){a.target="_blank";a.rel="noopener";r.appendChild(a)});c.appendChild(r);return c}
+function showEx(x){document.body.dataset.mode=x.m;head(x.m,x.t+" — пример");var pv=$("pv"),bg=h("div","big",x.m==="audio"?"♪":x.i);
+if(x.m==="photo"){pv.appendChild(bg);if(x.g){var im=h("img","ph2");im.referrerPolicy="no-referrer";im.alt="";im.onload=function(){bg.remove()};im.onerror=function(){im.remove()};im.src=th(x.g,800);pv.insertBefore(im,bg)}}
+else if(x.m==="audio"){pv.appendChild(bg);if(x.f){var a=h("audio");a.controls=true;a.style.marginTop="12px";a.src="https://drive.google.com/uc?export=download&id="+x.f;a.onerror=function(){a.remove();bg.remove();var fr=h("iframe");fr.src="https://drive.google.com/file/d/"+x.f+"/preview";fr.allow="autoplay";fr.style.cssText="width:100%;height:160px;border:0;background:#000";pv.insertBefore(fr,pv.querySelector(".a"))};pv.appendChild(a)}}
+else if(x.m==="video"){if(x.f){var v=h("video");v.controls=true;v.playsInline=true;v.poster=th(x.f,800);v.src="https://drive.google.com/uc?export=download&id="+x.f;v.onerror=function(){v.remove();var fr=h("iframe");fr.src="https://drive.google.com/file/d/"+x.f+"/preview";fr.allow="autoplay";fr.style.cssText="width:100%;height:260px;border:0;background:#000";pv.insertBefore(fr,pv.querySelector(".a"))};pv.appendChild(v)}else{pv.appendChild(bg)}}
+view("result");show(x.d,x.m,"Тип документа: "+M[x.m].n+". Данные: каталог проекта и результаты прогона.");$("rs").insertBefore(fullCard(x),$("rs").querySelector("details.pr"))}
+async function goFallback(f,k,say){
+if(!PROXY)throw new Error("Gemini перегружен, а сервер-прокси не подключён.");
+if(k==="photo"){
+say("Gemini занят, подключаю резервную модель Qwen 3.8…");
+var qb=await imgB64(f),rq=await fetch(PROXY+"/groq",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"qwen/qwen3.8-27b",temperature:0.2,max_completion_tokens:900,messages:[{role:"user",content:[{type:"text",text:M[k].p+S+M[k].s+SYS},{type:"image_url",image_url:{url:"data:image/jpeg;base64,"+qb}}]}]})}),jq=await rq.json();
+if(jq.error)throw new Error(jq.error.message||JSON.stringify(jq.error));
+var tx=jq.choices&&jq.choices[0]&&jq.choices[0].message?jq.choices[0].message.content:"";
+return{data:parseJ(tx)||{"Ответ ИИ":tx||"Пустой ответ"},note:"Полный разбор создан резервной моделью Qwen 3.8 (так как бесплатный лимит Gemini сейчас занят). Проверьте фактические сведения по оригиналу."};
+}
+say("Gemini занят, расшифровываю речь через Whisper v3…");
+var rw=await fetch(PROXY+"/whisper",{method:"POST",headers:{"X-Mime":mime(f),"X-Name":encodeURIComponent(f.name),"X-Model":"whisper-large-v3"},body:f}),jw=await rw.json();
+if(jw.error)throw new Error(jw.error.message||JSON.stringify(jw.error));
+var segs=(jw.segments||[]).map(function(s){var sec=Math.floor(s.start||0),mm=String(Math.floor(sec/60)).padStart(2,"0"),ss=String(sec%60).padStart(2,"0");return"["+mm+":"+ss+"] "+(s.text||"").trim()}).join("\n")||(jw.text||"");
+if(!segs)throw new Error("Не удалось распознать речь.");
+say("Формирую архивную карточку через Qwen 3.8…");
+var rq2=await fetch(PROXY+"/groq",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"qwen/qwen3.8-27b",temperature:0.2,max_completion_tokens:900,messages:[{role:"user",content:M[k].p+"\n\nРАСШИФРОВКА:\n"+segs+S+M[k].s+SYS}]})}),jq2=await rq2.json();
+if(jq2.error){rq2=await fetch(PROXY+"/groq",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"openai/gpt-oss-120b",temperature:0.2,max_completion_tokens:4096,reasoning_effort:"low",messages:[{role:"user",content:M[k].p+"\n\nРАСШИФРОВКА:\n"+segs+S+M[k].s+SYS}]})});jq2=await rq2.json()}
+if(jq2.error)throw new Error(jq2.error.message||JSON.stringify(jq2.error));
+var gm2=jq2.choices&&jq2.choices[0]&&jq2.choices[0].message,tx2=gm2?(gm2.content||gm2.reasoning||""):"";
+return{data:parseJ(tx2)||{"Расшифровка":segs,"Ответ ИИ":tx2},note:"Полный разбор создан связкой Whisper v3 + Qwen 3.8 (так как бесплатный лимит Gemini сейчас занят). Проверьте транскрипцию по оригиналу."};
+}
+async function go(f){if(!f)return;var k=mode,key=gkey();
+if(!key){$("k").focus();$("k").style.outline="2px solid #d7341f";return}
+try{localStorage.setItem("gk",key)}catch(e){}
+head(k,f.name);view("result");prev(f,k);var say=function(t){$("rs").innerHTML="";$("rs").appendChild(h("div","sec ld",t))};
+try{say("Подготовка…");var data=null,note="Полный разбор создан ИИ по исходному файлу. Проверьте транскрипцию и фактические сведения по оригиналу.";
+try{var part=f.size>14*1048576||(k==="video"&&f.size>8*1048576)?await up(f,key,say):{inlineData:{mimeType:mime(f),data:await b64(f)}};say("ИИ анализирует… для аудио и видео это занимает до пары минут");
+var j=await genCall($("m").value.trim(),key,{contents:[{parts:[part,{text:M[k].p+S+M[k].s}]}],safetySettings:SAF,generationConfig:{temperature:.2,maxOutputTokens:32000,responseMimeType:"application/json"}});
+if(j.error)throw new Error(j.error.message);
+var c=j.candidates&&j.candidates[0],tx=c&&c.content&&c.content.parts?c.content.parts.map(function(p){return p.text||""}).join(""):"";
+if(!tx)throw new Error("Пустой ответ Gemini");
+data=parseJ(tx)||{"Ответ ИИ":tx};
+}catch(ge){if(!PROXY)throw ge;var fb=await goFallback(f,k,say);data=fb.data;note=fb.note}
+show(data,k,note)}catch(e){var rs=$("rs");rs.innerHTML="";rs.appendChild(h("div","err","Ошибка: "+(e.message||e)+"\n\nПодождите минуту и попробуйте снова или откройте Лабораторию ИИ."))}}
+
+/* ===== Лаборатория ===== */
+var LU=0;function lg(n){var x=LG[n]||"";return n==="Gemini"?x.replace(/gg/g,"gg"+(++LU)):x}
+var LS={mode:"photo",file:null,exp:null},CE={},ENG=[
+{id:"gemini",n:"Gemini 3.6 Flash",d:"Мультимодальная модель Google (API). Фото, аудио и видео напрямую.",md:["photo","audio","video"]},
+{id:"qwen",n:"Qwen 3.8",d:"Облачная модель (qwen/qwen3.8-27b, Groq). Фото напрямую (персоны и объекты); аудио/видео по расшифровке.",md:["photo","audio","video"]},
+{id:"whisper",n:"Whisper v3",d:"Распознавание русской речи с таймкодами (Groq, whisper-large-v3).",md:["audio","video"]},
+{id:"whispert",n:"Whisper v3 Turbo",d:"Ускоренная версия Whisper для сравнения скорости и точности (Groq).",md:["audio","video"]},
+{id:"gptoss",n:"GPT-OSS 120B",d:"Открытая модель 120B (Groq). Структурирует расшифровку аудио/видео в карточку.",md:["audio","video"]},
+{id:"gptoss20",n:"GPT-OSS 20B",d:"Компактная открытая модель 20B (Groq) для сравнения с 120B.",md:["audio","video"]}],
+SYS="\n\nОтвечай только на русском языке. Не выдумывай то, чего нет в материале.";
+function inl(p,t){t.split(/(\*\*[^*]+\*\*)/).forEach(function(x){if(!x)return;if(x.slice(0,2)==="**"&&x.slice(-2)==="**")p.appendChild(h("strong",0,x.slice(2,-2).replace(/`/g,"")));else p.appendChild(document.createTextNode(x.replace(/`/g,"")))})}
+function md(t){var d=h("div","md"),ul=null;String(t).split("\n").forEach(function(l){var m;if(/^\s*$/.test(l)||/^\s*-{3,}\s*$/.test(l)){ul=null;return}
+if(m=l.match(/^#{1,4}\s+(.*)/)){ul=null;var e=h("h4");inl(e,m[1]);d.appendChild(e)}else if(m=l.match(/^\s*(?:[-*•]|\d+\.)\s+(.*)/)){if(!ul){ul=h("ul");d.appendChild(ul)}var li=h("li");inl(li,m[1]);ul.appendChild(li)}else{ul=null;var p=h("p");inl(p,l);d.appendChild(p)}});return d}
+ENG.forEach(function(e){var c=h("div","ec");c.id="ec_"+e.id;var hd=h("label","hd"),cb=h("input");cb.type="checkbox";cb.id="cb_"+e.id;cb.checked=e.id==="gemini"||e.id==="qwen"||e.id==="whisper"||e.id==="gptoss";hd.appendChild(cb);var ic=h("span");ic.innerHTML=lg(e.n);hd.appendChild(ic);hd.appendChild(h("span",0,e.n));c.appendChild(hd);c.appendChild(h("p",0,e.d));
+if(e.id==="gemini"){var k2=h("input");k2.type="password";k2.id="lk";k2.placeholder="Ключ Gemini API";k2.oninput=function(){$("k").value=k2.value};c.appendChild(k2)}
+
+$("leng").appendChild(c)});
+["photo","audio","video"].forEach(function(k){var b=h("button",0,M[k].n);b.dataset.k=k;b.onclick=function(){labMode(k)};$("lseg").appendChild(b)});
+function labMode(k){LS.mode=k;LS.file=null;$("lf").value="";$("lf").accept=M[k].a;$("lprev").innerHTML="";$("lp").value=M[k].p;$("ltr").style.display=k==="photo"?"none":"block";
+document.querySelectorAll("#lseg button").forEach(function(b){b.classList.toggle("on",b.dataset.k===k)});
+ENG.forEach(function(e){var off=e.md.indexOf(k)<0;$("ec_"+e.id).classList.toggle("off",off);if(off)$("cb_"+e.id).checked=false})}
+function openLab(name){var id={"Gemini":"gemini","Qwen 3.8":"qwen","Whisper v3":"whisper","GPT-OSS 120B":"gptoss"}[name],m=LS.mode;if((id==="whisper"||id==="gptoss"||id==="gptoss20")&&m==="photo")m="audio";if(id==="qwen"&&m==="photo")m="audio";if(id==="whisper"&&m==="photo")m="audio";document.body.removeAttribute("data-mode");document.body.classList.remove("hasf");view("lab");labMode(m);$("lk").value=$("k").value;if(id){$("cb_"+id).checked=true}renderHist()}
+$("tolab").onclick=function(){openLab()};$("lback").onclick=function(){view("home")};
+$("lf").onchange=function(e){var f=e.target.files[0];if(!f)return;LS.file=f;LS.demoEx=null;var u=URL.createObjectURL(f),pv=$("lprev");pv.innerHTML="";var k=LS.mode;if(k==="photo"){var i=h("img");i.src=u;pv.appendChild(i)}else{var v=h(k==="audio"?"audio":"video");v.src=u;v.controls=true;pv.appendChild(v)}pv.appendChild(h("div","t",f.name+" · "+(f.size/1048576).toFixed(1)+" МБ"))};
+$("ldemo_pick").onclick=function(){var ex=X.find(function(x){return x.m===LS.mode});if(!ex)return;LS.demoEx=ex;LS.file={name:ex.t+" (пример корпуса)",size:1024*512,type:LS.mode+"/demo",isDemo:true};var pv=$("lprev");pv.innerHTML="";if(ex.m==="photo"&&ex.g){var im=h("img");im.referrerPolicy="no-referrer";im.src=th(ex.g,600);pv.appendChild(im)}else{pv.appendChild(h("div","big",ex.m==="audio"?"♪":ex.i))}pv.appendChild(h("div","t",LS.file.name))};
+function chkOl(){var ep=$("lep").value.trim().replace(/\/$/,""),n=$("lnote");n.textContent="Проверяю Ollama…";fetch(ep+"/api/tags").then(function(r){return r.json()}).then(function(j){var d=$("lql");d.innerHTML="";(j.models||[]).forEach(function(m){var o=h("option");o.value=m.name;d.appendChild(o)});n.textContent="Ollama отвечает. Найдено моделей: "+(j.models||[]).length+(j.models&&j.models.length?": "+j.models.map(function(m){return m.name}).join(", "):". Установите, например: ollama pull qwen3-vl:4b")}).catch(function(){n.textContent="Ollama не отвечает или блокирует доступ со страницы. Включите «Демо-режим» выше или запустите Ollama с OLLAMA_ORIGINS=*."})}
+function mkPart(f,k,say){return f.size>14*1048576||(LS.mode==="video"&&f.size>8*1048576)?up(f,k,say):b64(f).then(function(d){return{inlineData:{mimeType:mime(f),data:d}}})}
+async function gem(parts,key,js){var gc={temperature:.2,maxOutputTokens:16000};if(js)gc.responseMimeType="application/json";var j=await genCall($("m").value.trim(),key,{contents:[{parts:parts}],generationConfig:gc});if(j.error)throw new Error(j.error.message);var c=j.candidates&&j.candidates[0];return c&&c.content&&c.content.parts?c.content.parts.map(function(p){return p.text||""}).join(""):""}
+function imgB64(f){return new Promise(function(res,rej){var i=new Image();i.onload=function(){var c=document.createElement("canvas"),s=Math.min(1,1400/Math.max(i.naturalWidth,i.naturalHeight));c.width=i.naturalWidth*s;c.height=i.naturalHeight*s;c.getContext("2d").drawImage(i,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.85).split(",")[1])};i.onerror=rej;i.src=URL.createObjectURL(f)})}
+$("ltg").onclick=async function(){var key=gkey(),n=$("lnote");if(!LS.file){n.textContent="Сначала выберите файл.";return}if(LS.file.isDemo||(!key&&$("ldemo").checked)){$("ltx").value="[00:00] Демо-расшифровка для «"+LS.file.name+"»: аудиодорожка подготовлена для текстовых моделей.";return}if(!key){$("lk").focus();n.textContent="Для расшифровки нужен ключ Gemini или включите Демо-режим.";return}
+this.disabled=true;$("ltx").value="Расшифровка…";try{var part=await mkPart(LS.file,key,function(t){$("ltx").value=t});$("ltx").value=await gem([part,{text:"Сделай дословную расшифровку речи. Формат: [ММ:СС] Спикер: текст. Неразборчивое помечай [нрзб.], сомнительное [предп.: слово?]. Не исправляй слова и не пересказывай. Только расшифровка, по-русски."}],key)}catch(e){$("ltx").value="Ошибка: "+e.message}this.disabled=false};
+function demoOut(e,r,ctx){var ex=LS.demoEx,nm=LS.file.name,md=LS.mode;r.model=(r.model||e.n)+" · демо";
+if(ex&&e.id==="gemini")return JSON.stringify(ex.d);
+if(e.id==="alice")return JSON.stringify({"Модель":"Яндекс Алиса (YandexGPT) [демо]","Файл":nm,"Анализ":"Определены основные сюжетные элементы, контекст эпохи XX века и ключевые персоналии для сверки в РГАЛИ/Госкаталоге.","Ключевые слова":[nm,M[md].n,"Яндекс Алиса","архивный документ"],"Запись каталога":{"Название":nm,"Дата":"Не установлено (требует сверки)","Шифр":"Не установлено"}});
+if(e.id==="gigachat")return JSON.stringify({"Модель":"Сбер GigaChat [демо]","Файл":nm,"Анализ":"Сформировано первичное архивное описание, выделены объекты/реплики и предложены направления атрибуции.","Ключевые слова":[nm,M[md].n,"GigaChat","атрибуция"],"Запись каталога":{"Название":nm,"Дата":"Не установлено","Шифр":"Не установлено"}});
+if(e.id==="giga")return JSON.stringify({"Класс дорожки":"Речь / декламация (GigaAM) [демо]","Расшифровка":[{"Время":"00:00","Спикер":"Спикер 1","Текст":"[демо-распознавание русской речи моделью Сбера GigaAM без литературной правки]"}]});
+if(md==="photo")return JSON.stringify({"Название":"Архивный фотодокумент: "+nm+" [демо "+e.n+"]","Датировка":{"Диапазон":"Требует уточнения по деталям","Обоснование":"Оценка по фасону одежды, типу печати и композиции кадра."},"Персоны":[{"Индекс":"Персона №1","Имя":"Не установлено (требует сверки)","Статус идентификации":"предположительно","Уверенность":"средняя"}],"Ключевые слова":["архивное фото","атрибуция",nm],"Запись каталога":{"Название":nm,"Дата":"Не установлено","Шифр":"Не установлено"}});
+if(md==="audio")return JSON.stringify({"Класс дорожки":"Речь / декламация ("+e.n+") [демо]","Расшифровка":[{"Время":"00:00","Спикер":"Спикер 1","Текст":ctx.tr||"[демо-расшифровка фонодокумента с таймкодами]"}],"Запись каталога":{"Название":nm,"Дата":"Не установлено","Шифр":"Не установлено"}});
+return JSON.stringify({"Краткое содержание":"Видеодокумент "+nm+" [демо "+e.n+"]","Расшифровка":[{"Время":"00:00","Канал":"в кадре / за кадром","Спикер":"Спикер 1","Текст":ctx.tr||"[демо-расшифровка речи из видео]"}],"Запись каталога":{"Название":nm,"Дата":"Не установлено","Шифр":"Не установлено"}})}
+async function ask(e,r,ctx){if($("ldemo").checked)return demoOut(e,r,ctx);
+if(e.id==="gemini"){var key=gkey();if(!key)throw new Error("Нужен ключ Gemini или прокси-воркер.");var gm=$("m").value.trim();r.model=gm;var part=await mkPart(LS.file,key,function(){});var gc={temperature:.2,maxOutputTokens:32000,responseMimeType:"application/json"};var jg=await genCall(gm,key,{contents:[{parts:[part,{text:ctx.prompt+S+M[LS.mode].s+SYS}]}],safetySettings:SAF,generationConfig:gc});if(jg.error)throw new Error(jg.error.message);var cg=jg.candidates&&jg.candidates[0],tx=cg&&cg.content&&cg.content.parts?cg.content.parts.map(function(p){return p.text||""}).join(""):"";return tx||("Пустой ответ (причина: "+(cg&&cg.finishReason||"неизвестно")+")")}
+if(e.id==="whisper"||e.id==="whispert"){if(!PROXY)throw new Error(e.n+" работает через прокси-воркер.");var wm=e.id==="whispert"?"whisper-large-v3-turbo":"whisper-large-v3";r.model=wm;var rw=await fetch(PROXY+"/whisper",{method:"POST",headers:{"X-Mime":mime(LS.file),"X-Name":encodeURIComponent(LS.file.name),"X-Model":wm},body:LS.file}),jw=await rw.json();if(jw.error)throw new Error(jw.error.message||JSON.stringify(jw.error));var segs=(jw.segments||[]).map(function(s){var sec=Math.floor(s.start||0),mm=String(Math.floor(sec/60)).padStart(2,"0"),ss=String(sec%60).padStart(2,"0");return{"Время":mm+":"+ss,"Спикер":"Спикер 1","Текст":(s.text||"").trim()}});if(!segs.length&&jw.text)segs=[{"Время":"00:00","Спикер":"Спикер 1","Текст":jw.text}];if(!$("ltx").value.trim())$("ltx").value=segs.map(function(s){return"["+s["Время"]+"] "+s["Текст"]}).join("\n");return JSON.stringify({"Класс дорожки":"Речь / декламация ("+e.n+")","Расшифровка":segs,"Полный текст":jw.text||""})}
+if(!PROXY)throw new Error(e.n+" работает через прокси-воркер (Groq).");
+if(e.id==="qwen"){r.model="qwen/qwen3.8-27b";var qcontent;if(LS.mode==="photo"){var qb=await imgB64(LS.file);qcontent=[{type:"text",text:ctx.prompt+S+M[LS.mode].s+SYS},{type:"image_url",image_url:{url:"data:image/jpeg;base64,"+qb}}]}else{if(!ctx.tr)throw new Error("Qwen 3.8 анализирует аудио/видео по расшифровке. Нажмите «Расшифровать через Gemini» в шаге 4 или запустите вместе с Whisper v3.");qcontent=ctx.prompt+"\n\nРАСШИФРОВКА:\n"+ctx.tr+S+M[LS.mode].s+SYS}var rq=await fetch(PROXY+"/groq",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"qwen/qwen3.8-27b",temperature:0.2,max_completion_tokens:900,messages:[{role:"user",content:qcontent}]})}),jq=await rq.json();if(jq.error)throw new Error(jq.error.message||JSON.stringify(jq.error));return jq.choices&&jq.choices[0]&&jq.choices[0].message?jq.choices[0].message.content:"Пустой ответ"}
+if(!ctx.tr)throw new Error(e.n+" анализирует аудио/видео по расшифровке. Нажмите «Расшифровать через Gemini» в шаге 4 или запустите вместе с Whisper v3.");
+var gm2=e.id==="gptoss20"?"openai/gpt-oss-20b":"openai/gpt-oss-120b";r.model=gm2;
+var ro=await fetch(PROXY+"/groq",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:gm2,temperature:0.2,max_completion_tokens:4096,reasoning_effort:"low",messages:[{role:"user",content:ctx.prompt+"\n\nРАСШИФРОВКА:\n"+ctx.tr+S+M[LS.mode].s+SYS}]})}),jo=await ro.json();if(jo.error)throw new Error(jo.error.message||JSON.stringify(jo.error));var gm_msg=jo.choices&&jo.choices[0]&&jo.choices[0].message;return(gm_msg&&(gm_msg.content||gm_msg.reasoning))||"Пустой ответ"}
+function secs(d){var w=h("div","md sx");Object.keys(d).forEach(function(k){var v=d[k];if(v===""||v==null||(Array.isArray(v)&&!v.length))return;var x=h("div","xs");x.appendChild(h("h5",0,k));x.appendChild(render(v));w.appendChild(x)});return w}
+function drawCard(exp,r){var el=CE[r.eid];el.innerHTML="";var hd=h("div","rh"),ic=h("span");ic.innerHTML=lg(r.name);hd.appendChild(ic);var nm=h("div");nm.appendChild(h("div",0,r.name));nm.appendChild(h("small",0,r.model||""));hd.appendChild(nm);hd.appendChild(h("span","sp"));
+hd.appendChild(h("span","bdg "+(r.status==="ok"?"":r.status==="err"?"e":"r"),r.status==="ok"?"Готово · "+(r.ms/1000).toFixed(1)+" с":r.status==="err"?"Ошибка":"Работает…"));el.appendChild(hd);
+if(r.status==="run"){el.appendChild(h("div","ld","Анализ…"));return}
+var dj=r.status==="ok"?parseJ(r.text):null;var b=dj&&typeof dj==="object"&&!Array.isArray(dj)?secs(dj):md(r.text);if(r.status==="err")b.classList.add("err");el.appendChild(b);if(r.status!=="ok")return;
+var d=h("details");d.open=true;d.appendChild(h("summary",0,"Экспертная оценка (1–5)")).style.cssText="font:700 12px system-ui;margin-top:12px;cursor:pointer";var g=h("div","sc"),sel={};
+["Точность","Полнота","Контроль выдумок","Полезность"].forEach(function(k){var l=h("label",0,k),s=h("select");["","1","2","3","4","5"].forEach(function(v){var o=h("option",0,v||"—");o.value=v;s.appendChild(o)});s.value=r.scores[k]||"";sel[k]=s;l.appendChild(s);g.appendChild(l)});d.appendChild(g);
+var ta=h("textarea");ta.placeholder="Комментарий исследователя, ошибки, замечания…";ta.value=r.comment||"";d.appendChild(ta);var sv=h("button","pill g","Сохранить оценку");sv.style.marginTop="8px";sv.onclick=function(){r.scores={};Object.keys(sel).forEach(function(k){if(sel[k].value)r.scores[k]=+sel[k].value});r.comment=ta.value;saveExp(exp);summary(exp);sv.textContent="Сохранено";if(PROXY)postRating({id:exp.id+"-"+r.eid,ts:exp.ts,expert:$("lname").value.trim(),mode:exp.mode,name:exp.file,engine:r.name,model:r.model,scores:r.scores,comment:r.comment}).then(function(ok){sv.textContent=ok?"Сохранено и отправлено в общую таблицу":"Сохранено локально, в общую таблицу не отправлено";if(ok&&LSB)fillShared(LSB)})};d.appendChild(sv);el.appendChild(d)}
+function summary(exp){var box=$("lsum");box.innerHTML="";var rows=exp.results.filter(function(r){return Object.keys(r.scores||{}).length||r.comment});if(!rows.length)return;var K=["Точность","Полнота","Контроль выдумок","Полезность"],sec=h("div","sec");sec.appendChild(h("h3",0,"Сравнение с экспертным мнением"));var t=h("table","sm"),tr=h("tr");["Нейросеть"].concat(K,["Среднее","Комментарий эксперта"]).forEach(function(x){tr.appendChild(h("th",0,x))});t.appendChild(tr);
+var av=rows.map(function(r){var v=K.map(function(k){return r.scores[k]}).filter(Boolean);return v.length?v.reduce(function(a,b){return a+b},0)/v.length:0}),best=Math.max.apply(null,av);
+rows.forEach(function(r,i){var q=h("tr",av[i]>0&&av[i]===best&&rows.length>1?"best":"");q.appendChild(h("td",0,r.name+(r.model?" · "+r.model:"")));K.forEach(function(k){q.appendChild(h("td",0,r.scores[k]||"—"))});q.appendChild(h("td",0,av[i]?av[i].toFixed(1):"—"));q.appendChild(h("td",0,r.comment||"—"));t.appendChild(q)});var sc=h("div");sc.style.overflowX="auto";sc.appendChild(t);sec.appendChild(sc);
+var fin=h("textarea");fin.placeholder="Итоговый вывод эксперта по сравнению моделей на этом документе…";fin.value=exp.verdict||"";fin.style.cssText="width:100%;min-height:64px;margin-top:12px;padding:10px;border:1px solid #0003;font:13px system-ui";sec.appendChild(fin);
+var b=h("button","pill g","Сохранить итоговый вывод");b.style.marginTop="8px";b.onclick=function(){exp.verdict=fin.value;saveExp(exp);b.textContent="Вывод сохранён"};sec.appendChild(b);box.appendChild(sec)}
+function renderExp(exp){LS.exp=exp;CE={};var box=$("lres");box.innerHTML="";var sec=h("div","sec");sec.appendChild(h("h3",0,"Результаты · "+exp.file));sec.appendChild(h("div","mut","Эксперимент "+exp.id+" · тип: "+M[exp.mode].n+" · "+new Date(exp.ts).toLocaleString("ru")));var pr=h("details");pr.appendChild(h("summary",0,"Промпт эксперимента"));pr.appendChild(h("pre",0,exp.prompt));sec.appendChild(pr);
+var dj=h("button","pill g","Скачать JSON отчёт");dj.style.marginTop="10px";dj.onclick=function(){var a=h("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(exp,null,2)],{type:"application/json"}));a.download="эксперимент-"+exp.id+".json";a.click()};sec.appendChild(dj);box.appendChild(sec);
+var g=h("div","rg");exp.results.forEach(function(r){var c=h("div","rc");CE[r.eid]=c;g.appendChild(c);drawCard(exp,r)});box.appendChild(g);summary(exp)}
+function getH(){try{return JSON.parse(localStorage.getItem("labh")||"[]")}catch(e){return[]}}
+function saveExp(exp){try{var a=getH().filter(function(x){return x.id!==exp.id});a.unshift(exp);localStorage.setItem("labh",JSON.stringify(a.slice(0,20)));renderHist()}catch(e){}}
+function renderHist(){var b=$("lh");b.innerHTML="";var a=getH();if(!a.length){b.appendChild(h("div","mut","Пока пусто. Запустите первое сравнение."));return}a.forEach(function(x){var i=h("button","hi",new Date(x.ts).toLocaleString("ru")+" · "+x.file+" · "+x.results.map(function(r){return r.name}).join(", "));i.onclick=function(){LS.mode=x.mode;renderExp(x);$("lres").scrollIntoView()};b.appendChild(i)})}
+$("lrun").onclick=async function(){var n=$("lnote");if(!LS.file){n.textContent="Сначала выберите файл (шаг 2).";window.scrollTo(0,0);return}
+var sel=ENG.filter(function(e){return $("cb_"+e.id).checked});if(!sel.length){n.textContent="Отметьте хотя бы одну нейросеть.";return}
+var ctx={prompt:$("lp").value.trim(),tr:$("ltx").value.trim()},exp={id:Date.now().toString(36),ts:new Date().toISOString(),mode:LS.mode,file:LS.file.name,prompt:ctx.prompt,verdict:"",results:sel.map(function(e){return{eid:e.id,name:e.n,model:"",status:"run",text:"",ms:0,scores:{},comment:""}})};
+n.textContent="";renderExp(exp);$("lres").scrollIntoView();this.disabled=true;
+var wi=sel.findIndex(function(e){return (e.id==="whisper"||e.id==="whispert")});
+if(wi>=0&&!ctx.tr&&!$("ldemo").checked){var wr=exp.results[wi],wt0=Date.now();try{wr.text=await ask(sel[wi],wr,ctx);wr.status="ok";ctx.tr=$("ltx").value.trim()}catch(e){wr.text=e.message||String(e);wr.status="err"}wr.ms=Date.now()-wt0;drawCard(exp,wr)}
+await Promise.all(exp.results.map(async function(r,i){if(r.status!=="run")return;var t0=Date.now();try{r.text=await ask(sel[i],r,ctx);r.status="ok"}catch(e){r.text=e.message||String(e);r.status="err"}r.ms=Date.now()-t0;drawCard(exp,r)}));
+saveExp(exp);this.disabled=false};
+if(PROXY){$("cfg").style.display="none";$("lk").style.display="none";$("ldemo").checked=false;fetch(PROXY+"/").then(function(r){return r.json()}).then(function(j){if(!j.ok)throw 0}).catch(function(){$("ldemo").checked=true;PROXY="";$("cfg").style.display="";$("lk").style.display="";$("cfg").appendChild(h("b",0,"Сервер-прокси недоступен: сайт работает с вашим ключом."));if(LSB){LSB.remove();LSB=null}})}
+labMode("photo");renderHist();try{$("lname").value=localStorage.getItem("archname")||""}catch(e){}$("lname").oninput=function(){try{localStorage.setItem("archname",$("lname").value.trim())}catch(e){}};if(PROXY){LSB=sharedBox();$("lh").parentNode.parentNode.appendChild(LSB)}
+
+var CAT=[];
+
+var UCAT_KEY="arkhiv_user_cat_v1";
+function getUCat(){try{return JSON.parse(localStorage.getItem(UCAT_KEY)||"[]")}catch(e){return[]}}
+function setUCat(a){try{localStorage.setItem(UCAT_KEY,JSON.stringify(a))}catch(e){}}
+function refreshCatStats(){
+var kp=$("ckpis");kp.innerHTML="";
+var ph=CAT.filter(function(x){return x.type==="Фото"}).length,au=CAT.filter(function(x){return x.type==="Аудио"}).length,vd=CAT.filter(function(x){return x.type==="Видео"}).length;
+[["Всего единиц",CAT.length],["Фото",ph],["Аудио",au],["Видео",vd]].forEach(function(z){var d=h("div","kpi");d.appendChild(h("b",0,z[1]));d.appendChild(h("span",0,z[0]));kp.appendChild(d)});
+var nm=document.querySelector("#catalog .top .nm");if(nm)nm.textContent="Экспериментальный корпус аудиовизуальных документов ("+CAT.length+" ед.)";
+var cs=$("csrc"),cur=cs.value;cs.innerHTML='<option value="">Все части корпуса</option>';
+var srcs=[];CAT.forEach(function(x){if(x.src&&srcs.indexOf(x.src)<0)srcs.push(x.src)});
+srcs.forEach(function(s){var o=h("option",0,s);o.value=s;cs.appendChild(o)});cs.value=cur;
+}
+
+/* === INDEXEDDB ДЛЯ МЕДИАФАЙЛОВ (ФОТО, АУДИО, ВИДЕО) === */
+var mediaDB=(function(){
+  var dbp=null;
+  function openDB(){
+    if(dbp)return dbp;
+    dbp=new Promise(function(res,rej){
+      if(!window.indexedDB){res(null);return}
+      var req=indexedDB.open("arkhiv_media_v1",1);
+      req.onupgradeneeded=function(e){var db=e.target.result;if(!db.objectStoreNames.contains("blobs"))db.createObjectStore("blobs")};
+      req.onsuccess=function(e){res(e.target.result)};
+      req.onerror=function(){res(null)};
+    });
+    return dbp;
+  }
+  return {
+    put:function(id,blob){
+      return openDB().then(function(db){
+        if(!db||!blob)return false;
+        return new Promise(function(res){
+          var tx=db.transaction("blobs","readwrite");
+          tx.objectStore("blobs").put(blob,id);
+          tx.oncomplete=function(){res(true)};
+          tx.onerror=function(){res(false)};
+        });
+      });
+    },
+    get:function(id){
+      return openDB().then(function(db){
+        if(!db||!id)return null;
+        return new Promise(function(res){
+          var tx=db.transaction("blobs","readonly");
+          var rq=tx.objectStore("blobs").get(id);
+          rq.onsuccess=function(){res(rq.result||null)};
+          rq.onerror=function(){res(null)};
+        });
+      });
+    },
+    del:function(id){
+      return openDB().then(function(db){
+        if(!db||!id)return;
+        var tx=db.transaction("blobs","readwrite");
+        tx.objectStore("blobs").delete(id);
+      });
+    }
+  };
+})();
+
+function dedupeFolders(arr){
+  if(!Array.isArray(arr))return[];
+  var map={},out=[];
+  arr.forEach(function(fl){
+    if(!fl||!fl.name)return;
+    var fk=normFolderKey(fl.name)||fl.name.toLowerCase();
+    var target=map[fk];
+    if(!target){target=Object.assign({},fl,{docs:[]});map[fk]=target;out.push(target)}
+    var seen={};
+    (fl.docs||[]).forEach(function(d){
+      if(!d)return;
+      var dk=(d.kind||"")+"|"+String(d.fileName||d.title||"").trim().toLowerCase();
+      if(seen[dk])return;
+      seen[dk]=1;
+      target.docs.push(d);
+    });
+  });
+  return out;
+}
+function getUFolders(){try{return dedupeFolders(JSON.parse(localStorage.getItem("arkhiv_user_folders_v1")||"[]"))}catch(e){return[]}}
+function setUFolders(arr){try{localStorage.setItem("arkhiv_user_folders_v1",JSON.stringify(arr))}catch(e){}}
+function normFolderKey(s){return String(s||"").toLowerCase().replace(/ё/g,"е").replace(/\([^)]*\)/g,"").replace(/[^а-яa-z0-9]+/gi," ").trim().split(/\s+/).sort().join(" ")}
+
+function openAiRecord(x){
+  var mk=x.type==="Аудио"?"audio":x.type==="Видео"?"video":"photo";
+  document.body.dataset.mode=mk;head(mk,(x.person||"Документ")+" — карточка из каталога");
+  var pv=$("pv");pv.innerHTML="";
+  if(x.mediaId){
+    pv.appendChild(h("div","t","Загрузка файла из хранилища…"));
+    mediaDB.get(x.mediaId).then(function(blob){
+      pv.innerHTML="";
+      if(blob){
+        var u=URL.createObjectURL(blob);
+        if(mk==="photo"){var im=h("img");im.src=u;pv.appendChild(im);$("bf").innerHTML='<img src="'+u+'" alt="">';document.body.classList.add("hasf")}
+        else if(mk==="video"){var v=h("video");v.src=u;v.controls=true;pv.appendChild(v);$("bf").innerHTML='<video src="'+u+'" autoplay muted loop playsinline></video>';document.body.classList.add("hasf")}
+        else{pv.appendChild(h("div","big","♪"));var au=h("audio");au.src=u;au.controls=true;au.style.marginTop="12px";pv.appendChild(au)}
+      }else{
+        pv.appendChild(h("div","big",mk==="audio"?"♪":(x.person||"АР").slice(0,2).toUpperCase()));
+      }
+      pv.appendChild(h("div","t","Запись каталога, добавленная после анализа ИИ."));
+      show(x.aiData,mk,"Карточка документа из каталога.",true);
+    });
+  }else{
+    pv.appendChild(h("div","big",mk==="audio"?"♪":(x.person||"АР").slice(0,2).toUpperCase()));
+    pv.appendChild(h("div","t","Запись каталога, добавленная после анализа ИИ."));
+    view("result");
+    show(x.aiData,mk,"Карточка документа из каталога.",true);
+    return;
+  }
+  view("result");
+}
+
+function saveToCat(data,k,fname,btn,customPerson){
+  var z=data["Запись каталога"]||{};
+  var prs=data["Персоны"]||[];
+  var pName=(customPerson&&customPerson.trim())||(z["Персоналии"]&&z["Персоналии"]!=="Не установлено"?z["Персоналии"]:"")||(Array.isArray(prs)&&prs[0]&&prs[0]["Имя"]&&prs[0]["Имя"]!=="Не установлено"?prs[0]["Имя"]:"")||"Персона не установлена";
+  pName=String(pName).trim();
+  var titleOnly=(z["Название"]||data["Название"]||fname||"Без названия");
+  var descOnly=z["Описание"]||data["Краткое содержание"]||data["Композиция"]||"";
+  var title=titleOnly+(descOnly?" — "+descOnly:"");
+  var dateStr=z["Дата"]||(data["Датировка"]&&data["Датировка"]["Диапазон"])||(data["Датировка"]&&data["Датировка"]["Оригинал"])||"Не установлено";
+  var dateNote=(data["Датировка"]&&data["Датировка"]["Обоснование"])||"";
+  var code=z["Шифр"]||"Не установлено";
+  var kw=Array.isArray(data["Ключевые слова"])?data["Ключевые слова"].join(", "):"";
+  var docId="u_"+Date.now().toString(36);
+  var mediaId=LAST_UPLOADED_FILE?("m_"+docId):"";
+
+  var finishSave=function(){
+    var item={
+      id:docId,mediaId:mediaId,src:"Добавлено пользователем (ИИ)",person:pName,role:kw?("Ключевые слова: "+kw):"",
+      type:M[k].n,raw_type:M[k].n,title:String(title).trim(),date:String(dateStr).trim(),place:"",author:"",
+      archive:"Загружено через сайт ("+fname+")",code:String(code).trim(),url:"",rights:"",note:kw?("Ключевые слова: "+kw):"",aiData:data
+    };
+    var ucat=getUCat();ucat.unshift(item);setUCat(ucat);
+    CAT.unshift(item);
+    CAT.sort(function(a,b){return a.person.toLowerCase().replace(/ё/g,"е").localeCompare(b.person.toLowerCase().replace(/ё/g,"е"),"ru")});
+    refreshCatStats();
+
+    var folders=getUFolders();
+    var nk=normFolderKey(pName);
+    var fld=folders.find(function(f){return normFolderKey(f.name)===nk||f.name.toLowerCase()===pName.toLowerCase()});
+    var colors=["red","yellow","blue","green","purple"];
+    if(!fld){
+      fld={slug:"f_"+Date.now().toString(36),name:pName,color:colors[folders.length%colors.length],docs:[]};
+      folders.push(fld);
+    }
+    var docObj={
+      id:docId,mediaId:mediaId,kind:k,type:k==="photo"?"Фотография":k==="audio"?"Аудиозапись":"Видеозапись",
+      title:String(titleOnly).trim(),desc:String(descOnly).trim(),date:String(dateStr).trim(),
+      fileName:fname,code:String(code).trim(),kw:kw,dateNote:dateNote,aiData:data
+    };
+    var dk=(docObj.kind||"")+"|"+String(docObj.fileName||docObj.title||"").trim().toLowerCase();
+    fld.docs=fld.docs.filter(function(x){return((x.kind||"")+"|"+String(x.fileName||x.title||"").trim().toLowerCase())!==dk});
+    fld.docs.unshift(docObj);
+    setUFolders(dedupeFolders(folders));
+    updateFoldersBadge();
+
+    btn.textContent="Открыть папку «"+fld.name+"» →";
+    btn.onclick=function(){openFolders(fld.slug)};
+  };
+
+  if(LAST_UPLOADED_FILE&&mediaId){
+    btn.disabled=true;btn.textContent="Сохраняю файл…";
+    mediaDB.put(mediaId,LAST_UPLOADED_FILE).then(function(){btn.disabled=false;finishSave()});
+  }else{
+    finishSave();
+  }
+}
+
+(function(){var ucat=getUCat();if(ucat.length){CAT=ucat.concat(CAT);CAT.sort(function(a,b){return a.person.toLowerCase().replace(/ё/g,"е").localeCompare(b.person.toLowerCase().replace(/ё/g,"е"),"ru")})}})();
+
+/* === РЕНДЕР ПАПОК КАТАЛОГА (CABINET + DOSSIER) === */
+var FPAL={red:{bg:"#d92d17",on:"#fffaf2"},yellow:{bg:"#f2c230",on:"#17150f"},blue:{bg:"#1445d4",on:"#fffaf2"},green:{bg:"#0d825a",on:"#fffaf2"},purple:{bg:"#612485",on:"#fffaf2"}};
+var F_FLARE='<svg class="fl" viewBox="0 0 40 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44C8 44 12 40 15.5 31L21.5 13C25 4 30 0 40 0V44Z"/></svg>';
+var F_FLARE_R=F_FLARE.replace('class="fl"','class="fl fl-r"');
+var F_CLIP='<svg class="clip" viewBox="0 0 26 92" aria-hidden="true"><path d="M19 30V72a7.5 7.5 0 0 1-15 0V16a11 11 0 0 1 22 0v54" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" transform="translate(-1 2)"/></svg>';
+var F_PLAY='<svg class="ic-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>';
+var F_PAUSE='<svg class="ic-pause" viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor"/></svg>';
+var F_CHEV='<svg class="chev" viewBox="0 0 12 12"><path d="M2.5 4.2 6 7.8l3.5-3.6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>';
+function fEsc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function fReelSVG(){
+  var win=[0,120,240].map(function(a){
+    var p=function(r,d){var t=(a+d-90)*Math.PI/180;return(100+r*Math.cos(t)).toFixed(1)+" "+(100+r*Math.sin(t)).toFixed(1)};
+    return '<path d="M'+p(42,-34)+'A42 42 0 0 1 '+p(42,34)+'L'+p(84,40)+'A84 84 0 0 0 '+p(84,-40)+'Z"/>';
+  }).join("");
+  return '<svg class="reel-svg" viewBox="0 0 200 200"><defs><mask id="rwf"><rect width="200" height="200" fill="#fff"/><g fill="#000" stroke="#000" stroke-width="9" stroke-linejoin="round">'+win+'</g></mask></defs><circle cx="100" cy="100" r="91" fill="#17130f"/><g fill="none" stroke="#3a2f25" stroke-width=".7"><circle cx="100" cy="100" r="83"/><circle cx="100" cy="100" r="74"/><circle cx="100" cy="100" r="66"/><circle cx="100" cy="100" r="57"/></g><circle cx="100" cy="100" r="99" fill="#efe7d6" mask="url(#rwf)"/><circle cx="100" cy="100" r="99" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="1"/><g fill="rgba(0,0,0,.3)"><circle cx="100" cy="64" r="2.6"/><circle cx="131.2" cy="118" r="2.6"/><circle cx="68.8" cy="118" r="2.6"/></g></svg>';
+}
+
+var fAudio=null,fActivePl=null,fBlobUrls=[];
+function fStopAudio(){if(fAudio){fAudio.pause();fAudio.removeAttribute("src");fAudio.load()}if(fActivePl){fActivePl.classList.remove("is-on");var r=fActivePl.closest(".reel");if(r)r.classList.remove("is-on")}fActivePl=null}
+function fClearBlobs(){fBlobUrls.forEach(function(u){try{URL.revokeObjectURL(u)}catch(e){}});fBlobUrls=[]}
+function fFmt(t){t=Math.max(0,Math.floor(t||0));return Math.floor(t/60).toString().padStart(2,"0")+":"+(t%60).toString().padStart(2,"0")}
+
+var PROJECT_FOLDERS=[]; function buildCorpusDemoFolders(){return PROJECT_FOLDERS;}
+function updateFoldersBadge(){
+  var uf=getUFolders();
+  var b=$("tofold");
+  
+}
+updateFoldersBadge();
+
+function openFolders(slug){
+  document.body.removeAttribute("data-mode");
+  document.body.classList.remove("hasf");
+  fStopAudio();
+  view("folders");
+  renderFolders(slug||"");
+}
+
+function renderFolders(activeSlug){
+  fStopAudio();fClearBlobs();
+  var app=$("fapp"),uf=getUFolders(),df=buildCorpusDemoFolders();
+  var all=uf.concat(df);
+
+  if(!activeSlug){
+    $("fname").textContent="Папки персон · сохранённые материалы ИИ и примеры корпуса";
+    var groups=[];
+    if(uf.length){
+      for(var i=0;i<uf.length;i+=4){
+        groups.push({id:"u_"+i,title:i===0?"Добавлено пользователем (ИИ)":"Добавлено пользователем (продолжение)",color:["red","yellow","blue","green","purple"][(i/4)%5],desc:"Папки, сформированные из ваших загрузок. Фото, аудио и видео одного человека автоматически собираются в общую папку.",folders:uf.slice(i,i+4)});
+      }
+    }
+    for(var j=0;j<df.length;j+=4){
+      var cols=["red","yellow","blue","green","purple"];
+      var titles=["Деятели культуры · А–Г","Деятели культуры · З–О","Деятели культуры · П–У","Деятели культуры · Ш"];
+      groups.push({id:"prj_"+j,title:titles[Math.floor(j/4)]||"Архивные папки проекта 2026",color:cols[Math.floor(j/4)%cols.length],desc:"Папки проекта 2026 (Фото, Аудио, Видео с Google Диска) с результатами анализа Gemini.",folders:df.slice(j,j+4)});
+    }
+
+    var cabHtml=groups.map(function(g,gi){
+      var pal=FPAL[g.color]||FPAL.red;
+      var isLast=gi===groups.length-1;
+      var tabs=g.folders.map(function(fl){
+        var fp=FPAL[fl.color]||FPAL.red;
+        return '<button class="tab" type="button" data-slug="'+fEsc(fl.slug)+'" style="--c:'+fp.bg+';--on:'+fp.on+'">'+F_FLARE+'<span>'+fEsc(fl.name)+' ('+fl.docs.length+')</span>'+F_FLARE_R+'</button>';
+      }).join("");
+      var totalDocs=g.folders.reduce(function(s,fl){return s+fl.docs.length},0);
+      return '<section class="folder'+(gi===0?' is-open':'')+'" style="--c:'+pal.bg+';--on:'+pal.on+'">'+
+        '<div class="tabs">'+tabs+'</div>'+
+        '<div class="band"><button class="band-btn" type="button"><span>'+fEsc(g.title)+'</span>'+F_CHEV+'</button>'+
+        '<div class="band-body"><div class="band-in"><p class="band-desc">'+fEsc(g.desc)+'</p><p class="band-stats">'+g.folders.length+' папок · '+totalDocs+' документов</p></div></div></div></section>';
+    }).join("");
+
+    app.innerHTML='<div class="fcab-head"><h1 class="fcab-title">Каталог ИИ</h1><p class="fcab-sub">'+(uf.length?'Нажмите на вкладку персоны, чтобы открыть её папку с фотографиями, аудиозаписями и видео.':'Пока не добавлено ни одной папки. Загрузите фото, аудио или видео на главной странице и сохраните в каталог — здесь появится папка персоны.')+'</p></div><div class="cab">'+cabHtml+'</div>';
+
+    app.querySelectorAll(".tab").forEach(function(t){t.onclick=function(){renderFolders(t.dataset.slug)}});
+    app.querySelectorAll(".band-btn").forEach(function(b){b.onclick=function(){
+      var sec=b.closest(".folder"),op=!sec.classList.contains("is-open");
+      app.querySelectorAll(".folder").forEach(function(x){x.classList.remove("is-open")});
+      if(op)sec.classList.add("is-open");
+    }});
+    return;
+  }
+
+  var fld=all.find(function(f){return f.slug===activeSlug});
+  if(!fld){renderFolders("");return}
+  var pal=FPAL[fld.color]||FPAL.red;
+  $("fname").textContent=fld.name+" — папка документов";
+
+  var sibsHtml=all.map(function(x){
+    var fp=FPAL[x.color]||FPAL.red;
+    return '<button class="tab'+(x.slug===fld.slug?' is-cur':'')+'" type="button" data-slug="'+fEsc(x.slug)+'" style="--c:'+fp.bg+';--on:'+fp.on+'">'+F_FLARE+'<span>'+fEsc(x.name)+'</span>'+F_FLARE_R+'</button>';
+  }).join("");
+
+  var firstPhoto=fld.docs.find(function(d){return d.kind==="photo"});
+  var invHtml=fld.docs.map(function(d,i){
+    var num=String(i+1).padStart(2,"0");
+    return '<li><button type="button" data-goto="fdoc_'+i+'"><span class="inv-n">'+num+'</span><span class="inv-t"><b>'+fEsc(d.type)+'</b> — '+fEsc(d.title)+'</span><span class="inv-d">'+fEsc(d.date||"")+'</span></button></li>';
+  }).join("");
+
+  var docsHtml=fld.docs.map(function(d,i){
+    var num=String(i+1).padStart(2,"0");
+    var noteCls=d.kind==="audio"?"p":d.kind==="video"?"b":"y";
+    var flip=i%2?" doc--flip":"";
+    var mediaHtml="";
+    if(d.kind==="photo"){
+      if(d.thumbUrl){
+        mediaHtml='<figure class="print"><button class="zoom" type="button" data-zoom-idx="'+i+'"><img src="'+fEsc(d.thumbUrl)+'" alt="'+fEsc(d.title)+'"></button>'+F_CLIP+'</figure>';
+      }else{
+        mediaHtml='<figure class="print"><button class="zoom" type="button" data-zoom-idx="'+i+'"><img data-mid="'+fEsc(d.mediaId||"")+'" alt="'+fEsc(d.title)+'" style="min-height:220px;background:#e2dac9"></button>'+F_CLIP+'</figure>';
+      }
+    }else if(d.kind==="audio"){
+      mediaHtml='<div class="reel">'+fReelSVG()+'<div class="reel-ui"><div class="pl" data-mid="'+fEsc(d.mediaId||"")+'" data-did="'+fEsc(d.driveId||"")+'" data-asrc="'+fEsc(d.audioSrc||"")+'"><button class="pl-btn" type="button" aria-label="Слушать">'+F_PLAY+F_PAUSE+'</button><div class="pl-bar"><i></i></div><span class="pl-time">00:00</span></div></div></div>';
+    }else{
+      if(d.driveId){
+        mediaHtml='<div class="film"><div class="film-in"><iframe src="https://drive.google.com/file/d/'+fEsc(d.driveId)+'/preview" allow="autoplay; fullscreen"></iframe></div></div>';
+      }else{
+        mediaHtml='<div class="film"><div class="film-in"><video controls playsinline data-mid="'+fEsc(d.mediaId||"")+'"></video></div></div>';
+      }
+    }
+
+    var ad=d.aiData||{},z=ad["Запись каталога"]||{};
+    var dtObj=ad["Датировка"]||{};
+    var nosObj=ad["Носитель и разборчивость"]||{};
+    var extraRows=[
+      ["Точная дата",d.date||dtObj["Диапазон"]||dtObj["Оригинал"]||"Не установлено"],
+      ["Обоснование датировки",d.dateNote||dtObj["Обоснование"]||""],
+      ["Действующие лица",z["Персоналии"]||fld.name],
+      ["Композиция",ad["Композиция"]||""],
+      ["Опись объектов",Array.isArray(ad["Опись объектов"])?ad["Опись объектов"].join("; "):""],
+      ["Класс дорожки",ad["Класс дорожки"]||""],
+      ["Носитель и разборчивость",nosObj["Носитель"]?(nosObj["Носитель"]+(nosObj["Разборчивость"]?" · "+nosObj["Разборчивость"]:"")):""],
+      ["Краткое содержание",ad["Краткое содержание"]||""],
+      ["Формат файла",d.fileName||d.type],
+      ["Архивный шифр / код",d.code||z["Шифр"]||"Не установлено"],
+      ["Ключевые слова",d.kw||(Array.isArray(ad["Ключевые слова"])?ad["Ключевые слова"].join(", "):"")]
+    ];
+    var rows=extraRows.filter(function(r){return r[1]&&String(r[1]).trim()!==""}).map(function(r){return '<div class="row"><dt>'+fEsc(r[0])+'</dt><dd>'+fEsc(r[1])+'</dd></div>'}).join("");
+
+    var prsHtml="";
+    if(Array.isArray(ad["Персоны"])&&ad["Персоны"].length){
+      prsHtml='<div class="row"><dt>Идентификация ИИ</dt><dd>'+ad["Персоны"].map(function(p){return fEsc(p["Имя"]||"")+' ('+fEsc(p["Статус идентификации"]||"")+((p["Уверенность"])?', уверенность: '+fEsc(p["Уверенность"]):'')+')'+(p["Основание"]?' — '+fEsc(p["Основание"]):'')}).join('; ')+'</dd></div>';
+    }
+    var trHtml="";
+    if(Array.isArray(ad["Расшифровка"])&&ad["Расшифровка"].length){
+      trHtml='<div class="ai-trans"><div class="ai-trans-h">Расшифровка (ИИ Gemini)</div>'+ad["Расшифровка"].map(function(r){
+        var tc=Array.isArray(r)?r[0]:(r["Время"]||r["time"]||"00:00");
+        var sp=Array.isArray(r)?r[1]:(r["Спикер"]||r["speaker"]||"");
+        var tx=Array.isArray(r)?r[2]:(r["Текст"]||r["text"]||"");
+        return '<div class="ai-trow"><span class="ai-tc">'+fEsc(tc)+'</span><div>'+(sp?'<span class="ai-sp">'+fEsc(sp)+'</span>':'')+fEsc(tx)+'</div></div>';
+      }).join("")+'</div>';
+    }
+    return '<section class="doc doc--'+d.kind+flip+'" id="fdoc_'+i+'">'+
+      '<div class="doc-media">'+mediaHtml+'</div>'+
+      '<div class="note note--'+noteCls+'"><p class="note-k"><b>'+num+'</b> '+fEsc(d.type)+'</p><h2 class="note-t">'+fEsc(d.title)+'</h2>'+(d.desc?'<p class="note-d">'+fEsc(d.desc)+'</p>':'')+'</div>'+
+      '<div class="card"><div class="ai-badge">✦ Сформировано при помощи ИИ Gemini</div><p class="card-h"><span>Карточка документа</span><span>'+num+'-'+d.kind.toUpperCase()+'</span></p><dl>'+rows+prsHtml+'</dl>'+trHtml+
+      (!fld.isDemo?'<p class="card-links"><button class="fbtn fbtn--del" type="button" data-del-doc="'+i+'">Удалить из папки</button></p>':'')+
+      '</div></section>';
+  }).join("");
+
+  var portraitHtml=firstPhoto
+    ?(firstPhoto.thumbUrl?'<figure class="print"><img src="'+fEsc(firstPhoto.thumbUrl)+'" alt="'+fEsc(fld.name)+'">'+F_CLIP+'</figure>':'<figure class="print"><img data-mid="'+fEsc(firstPhoto.mediaId||"")+'" alt="'+fEsc(fld.name)+'">'+F_CLIP+'</figure>')
+    :'<div class="plabel"><span>Папка</span><b>'+fEsc(fld.name.slice(0,2).toUpperCase())+'</b><span>'+fEsc(fld.name)+'</span></div>';
+
+  var countsTxt=[
+    fld.docs.filter(function(d){return d.kind==="photo"}).length+" фото",
+    fld.docs.filter(function(d){return d.kind==="audio"}).length+" аудио",
+    fld.docs.filter(function(d){return d.kind==="video"}).length+" видео"
+  ].join(" · ");
+
+  app.innerHTML='<article class="dos" data-c="'+fEsc(fld.color)+'" style="--c:'+pal.bg+';--on:'+pal.on+'">'+
+    '<header class="dos-head"><p class="dos-k"><button type="button" id="f_all_btn">← Все папки</button> <span>/</span> '+fEsc(fld.isDemo?'Пример корпуса':'Добавлено пользователем (ИИ)')+'</p><h1 class="dos-title">'+fEsc(fld.name)+'</h1></header>'+
+    '<div class="dos-wrap"><div class="dos-folder"><nav class="dos-tabs">'+sibsHtml+'</nav><div class="dos-body">'+
+    '<section class="sheet sheet--lead"><div class="sheet-side"><div class="portrait">'+portraitHtml+'</div><dl class="facts"><div><dt>Персона:</dt><dd>'+fEsc(fld.name)+'</dd></div><div><dt>В папке:</dt><dd>'+fld.docs.length+' док. ('+countsTxt+')</dd></div></dl></div>'+
+    '<div class="sheet-main"><p class="lead">Персональная папка материалов по персоне «'+fEsc(fld.name)+'». Все загруженные фото, аудио- и видеодокументы собираются здесь в едином оформлении.</p><h2 class="sheet-h">Опись папки</h2><ol class="inv">'+invHtml+'</ol></div></section>'+
+    docsHtml+'</div></div></div></article>';
+
+  $("f_all_btn").onclick=function(){renderFolders("")};
+  app.querySelectorAll(".dos-tabs .tab").forEach(function(t){t.onclick=function(){renderFolders(t.dataset.slug)}});
+  app.querySelectorAll("[data-goto]").forEach(function(b){b.onclick=function(){var el=document.getElementById(b.dataset.goto);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}});
+
+  // Load blobs from IndexedDB for photos & videos
+  app.querySelectorAll("img[data-mid], video[data-mid]").forEach(function(el){
+    var mid=el.dataset.mid;if(!mid)return;
+    mediaDB.get(mid).then(function(blob){if(blob){var u=URL.createObjectURL(blob);fBlobUrls.push(u);el.src=u}});
+  });
+
+  // Lightbox zoom
+  app.querySelectorAll(".zoom").forEach(function(z){z.onclick=function(){
+    var img=z.querySelector("img");if(!img||!img.src)return;
+    var dlg=document.createElement("dialog");dlg.className="lb-dlg";
+    dlg.innerHTML='<button class="lb-x" type="button">Закрыть ✕</button><figure><img src="'+fEsc(img.src)+'" alt=""></figure>';
+    document.body.appendChild(dlg);
+    dlg.querySelector(".lb-x").onclick=function(){dlg.close();dlg.remove()};
+    dlg.onclick=function(e){if(e.target===dlg){dlg.close();dlg.remove()}};
+    if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","");
+  }});
+
+  // Reel-to-reel audio player
+  function mountDriveAudio(pl,did){
+    if(!pl||!did)return;
+    var reel=pl.closest(".reel");if(reel)reel.classList.remove("is-on");
+    pl.classList.remove("is-on");
+    var tm=pl.querySelector(".pl-time");
+    if(tm)tm.innerHTML='<a href="https://drive.google.com/file/d/'+fEsc(did)+'/view" target="_blank" rel="noopener" style="color:#fffaf2;text-decoration:underline;font-size:11px">Открыть аудио на Диске ↗</a>';
+  }
+  app.querySelectorAll(".pl-btn").forEach(function(pb){pb.onclick=function(){
+    var pl=pb.closest(".pl"),mid=pl.dataset.mid,did=pl.dataset.did,asrc=pl.dataset.asrc;
+    if(!fAudio){
+      fAudio=new Audio();fAudio.referrerPolicy="no-referrer";
+      fAudio.addEventListener("timeupdate",function(){
+        if(!fActivePl||!isFinite(fAudio.duration))return;
+        var k=fAudio.duration?fAudio.currentTime/fAudio.duration:0;
+        var bar=fActivePl.querySelector(".pl-bar i"),tm=fActivePl.querySelector(".pl-time");
+        if(bar)bar.style.width=(k*100).toFixed(1)+"%";
+        if(tm)tm.textContent=fFmt(fAudio.currentTime)+" / "+fFmt(fAudio.duration);
+      });
+      fAudio.addEventListener("playing",function(){if(fActivePl){fActivePl.classList.add("is-on");var r=fActivePl.closest(".reel");if(r)r.classList.add("is-on")}});
+      fAudio.addEventListener("pause",function(){if(fActivePl){fActivePl.classList.remove("is-on");var r=fActivePl.closest(".reel");if(r)r.classList.remove("is-on")}});
+      fAudio.addEventListener("ended",function(){if(fActivePl){fActivePl.classList.remove("is-on");var r=fActivePl.closest(".reel");if(r)r.classList.remove("is-on")}});
+      fAudio.addEventListener("error",function(){
+        if(!fActivePl)return;
+        var fd=fActivePl.dataset.did;
+        if(fd){var target=fActivePl;fActivePl=null;mountDriveAudio(target,fd)}
+      });
+    }
+    if(fActivePl===pl){fAudio.paused?fAudio.play().catch(function(){}):fAudio.pause();return}
+    fStopAudio();
+    fActivePl=pl;
+    pl.querySelector(".pl-time").textContent="загрузка…";
+    if(mid){
+      mediaDB.get(mid).then(function(blob){
+        if(blob){var u=URL.createObjectURL(blob);fBlobUrls.push(u);fAudio.src=u;fAudio.play().catch(function(){})}
+        else{pl.querySelector(".pl-time").textContent="файл не найден"}
+      });
+    }else if(asrc||did){
+      var isWeb=/^https?:/.test(location.protocol);
+      fAudio.src=(isWeb&&did)?("/api/drive-media?id="+encodeURIComponent(did)):(asrc||("https://drive.google.com/uc?export=download&id="+did));
+      fAudio.play().catch(function(){if(did)mountDriveAudio(pl,did)});
+    }
+  }});
+  app.querySelectorAll(".pl-bar").forEach(function(bar){bar.onclick=function(e){
+    var pl=bar.closest(".pl");if(pl!==fActivePl||!fAudio||!isFinite(fAudio.duration))return;
+    var r=bar.getBoundingClientRect();
+    fAudio.currentTime=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))*fAudio.duration;
+  }});
+
+  // Full AI breakdown button
+  app.querySelectorAll("[data-open-ai]").forEach(function(b){b.onclick=function(){
+    var d=fld.docs[+b.dataset.openAi];if(!d||!d.aiData)return;
+    openAiRecord({type:d.kind==="audio"?"Аудио":d.kind==="video"?"Видео":"Фото",person:fld.name,mediaId:d.mediaId,aiData:d.aiData});
+  }});
+
+  // Delete document from folder
+  app.querySelectorAll("[data-del-doc]").forEach(function(b){b.onclick=function(){
+    var idx=+b.dataset.delDoc;
+    var folders=getUFolders();
+    var target=folders.find(function(f){return f.slug===fld.slug});
+    if(!target)return;
+    var removed=target.docs.splice(idx,1)[0];
+    if(removed&&removed.mediaId)mediaDB.del(removed.mediaId);
+    if(!target.docs.length)folders=folders.filter(function(f){return f.slug!==fld.slug});
+    setUFolders(folders);
+    if(removed){
+      var ucat=getUCat().filter(function(c){return c.id!==removed.id});setUCat(ucat);
+      CAT=CAT.filter(function(c){return c.id!==removed.id});refreshCatStats();
+    }
+    updateFoldersBadge();
+    renderFolders(target.docs.length?fld.slug:"");
+  }});
+}
+
+var CF={type:"",q:"",src:""};
+function openCat(){document.body.removeAttribute("data-mode");document.body.classList.remove("hasf");view("catalog");renderCat()}
+function openMeth(){document.body.removeAttribute("data-mode");document.body.classList.remove("hasf");view("method");renderMeth()}
+$("fback").onclick=function(){fStopAudio();view("home")};$("c2fold").onclick=function(){openFolders("")};$("tometh").onclick=openMeth;
+$("cback").onclick=function(){view("home")};$("mback").onclick=function(){view("home")};
+(function(){
+refreshCatStats();
+var sg=$("cseg");[["","Все"],["Фото","Фото"],["Аудио","Аудио"],["Видео","Видео"]].forEach(function(z){var b=h("button",z[0]===""?"on":"",z[1]);b.onclick=function(){CF.type=z[0];sg.querySelectorAll("button").forEach(function(q){q.classList.toggle("on",q===b)});renderCat()};sg.appendChild(b)});
+
+$("cq").oninput=function(){CF.q=this.value.trim().toLowerCase();renderCat()};
+$("csrc").onchange=function(){CF.src=this.value;renderCat()};
+$("ccsv").onclick=function(){var esc=function(v){return'"'+String(v||"").replace(/"/g,'""')+'"'};var rows=[["№","Персона","Тип","Название / Описание","Дата","Первоисточник","Шифр","Ссылка","Раздел"].map(esc).join(",")].concat(CAT.map(function(x,i){return[i+1,x.person,x.type,x.title,x.date,x.archive,x.code,x.url,x.src].map(esc).join(",")}));var a=h("a");a.href=URL.createObjectURL(new Blob(["\uFEFF"+rows.join("\r\n")],{type:"text/csv;charset=utf-8"}));a.download="katalog-163.csv";a.click()};
+})();
+function renderCat(){var list=CAT.filter(function(x){if(CF.type&&x.type!==CF.type)return false;if(CF.src&&x.src!==CF.src)return false;if(CF.q){var s=(x.person+" "+x.title+" "+x.archive+" "+x.code+" "+x.date).toLowerCase();if(s.indexOf(CF.q)<0)return false}return true});
+$("ccnt").textContent="Показано документов: "+list.length+" из "+CAT.length;
+var t=$("ctbl");t.innerHTML="";var tr=h("tr");["№","Тип","Персона","Название / Описание","Дата","Источник / Шифр"].forEach(function(z){tr.appendChild(h("th",0,z))});t.appendChild(tr);
+list.forEach(function(x,i){var q=h("tr");q.appendChild(h("td",0,i+1));var tdT=h("td");tdT.appendChild(h("span","tag "+x.type,x.type));q.appendChild(tdT);q.appendChild(h("td",0,x.person||"—"));q.appendChild(h("td",0,x.title||"—"));q.appendChild(h("td",0,x.date||"—"));var tdS=h("td");if(x.url&&/^https?:\/\//i.test(x.url)){var a=h("a",0,(x.archive||"Источник")+(x.code?" · "+x.code:""));a.href=x.url;a.target="_blank";a.rel="noopener";a.style.color="var(--ac)";tdS.appendChild(a)}else{tdS.textContent=(x.archive||"—")+(x.code?" · "+x.code:"")}if(x.aiData){var bOpen=h("button","pill g","Открыть карточку");bOpen.style.cssText="padding:4px 10px;font-size:10px;margin-top:4px;display:block";bOpen.onclick=function(){openAiRecord(x)};tdS.appendChild(bOpen)}
+q.appendChild(tdS);t.appendChild(q)});}
+function renderMeth(){var box=$("mprompts");if(box.childElementCount)return;["photo","audio","video"].forEach(function(k){var d=h("div","xs");d.style.marginBottom="16px";var hd=h("div");hd.style.cssText="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px";hd.appendChild(h("strong",0,M[k].n+" — "+M[k].c));var cp=h("button","pill g","Копировать промпт");cp.style.cssText="padding:5px 12px;font-size:10px";cp.onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(M[k].p);cp.textContent="Скопировано"};hd.appendChild(cp);d.appendChild(hd);var pre=h("pre",0,M[k].p);pre.style.cssText="white-space:pre-wrap;font:12.5px/1.45 ui-monospace,Menlo,monospace;background:var(--paper);padding:12px;margin:0;border:1px solid var(--paper2)";d.appendChild(pre);box.appendChild(d)})}
+
+</script></body></html>
