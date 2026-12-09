@@ -1,0 +1,17 @@
+{
+  "name": "arkhiv-ai",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-09",
+  // Сайт лежит в public/; папка src/ с серверным кодом наружу не отдаётся.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    // запросы /api/* сразу идут в Worker, остальное отдаётся как статика
+    "run_worker_first": ["/api/*"]
+  },
+  // не стирать переменные, добавленные в панели Cloudflare
+  "keep_vars": true
+  // Необязательно: постоянное хранение оценок. Создайте KV-пространство
+  // (Workers & Pages → KV), подставьте его id и раскомментируйте:
+  // ,"kv_namespaces": [{ "binding": "RATINGS", "id": "ВАШ_KV_ID" }]
+}
